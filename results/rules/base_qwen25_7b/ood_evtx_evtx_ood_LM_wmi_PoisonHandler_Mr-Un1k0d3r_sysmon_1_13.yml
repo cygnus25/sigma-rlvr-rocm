@@ -1,0 +1,16 @@
+title: Lateral Movement via Process Creation - Potential Lateral Movement Technique T1021
+id: 0day
+status: experimental
+description: Detects potential lateral movement by identifying process creation events where a high-integrity process spawns a low-integrity process.
+logsource:
+    product: windows
+    service: process_creation
+    category: process_creation
+tags:
+    - attack.t1021
+detection:
+    selection:
+        ParentIntegrityLevel: Low
+        IntegrityLevel: High
+    condition: selection
+level: high

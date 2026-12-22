@@ -1,0 +1,15 @@
+id: 1562-process-creation
+title: Process Creation for Defense Evasion - RunDLL32, RDP Wrapper, UI0Detect
+status: draft
+description: >
+  Detects process creation activities that may be indicative of defense evasion techniques such as RunDLL32, RDP Wrapper, and UI0Detect.
+tags:
+  - attack.t1562
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  condition: |
+    (Image="C:\\Windows\\System32\\rundll32.exe" OR Image="C:\\Users\\IEUser\\Desktop\\RDPWrap-v1.6.2\\RDPWInst.exe" OR Image="C:\\Windows\\System32\\UI0Detect.exe") AND
+    CommandLine NOT IN ("C:\\Windows\\System32\\rundll32.exe shell32.dll,SHCreateLocalServerRunDll {995C996E-D918-4a8c-A302-45719A6F4EA7} -Embedding" OR "C:\\Users\\IEUser\\Desktop\\RDPWrap-v1.6.2\\RDPWInst\" -i -o" OR "C:\\Windows\\System32\\UI0Detect.exe 220")
+  level: high

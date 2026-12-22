@@ -1,0 +1,22 @@
+title: Registry Key Creation by Unusual Process
+id: 0c1a9b2f-5f3d-4e8a-8d6b-1234567890ab
+status: experimental
+description: Detects creation of registry keys by unusual processes, indicative of persistence techniques.
+logsource:
+  product: windows
+  service: registry_event
+tags:
+  - attack.persistence
+  - attack.t1547
+detection:
+  selection:
+    EventType: CreateKey
+    Image: 
+      - '*\w3wp.exe'
+      - '*\netsh.exe'
+  filter:
+    TargetObject: 
+      - 'HKLM\System\CurrentControlSet\Services\*'
+      - 'HKLM\SOFTWARE\*'
+  condition: selection and not filter
+level: medium

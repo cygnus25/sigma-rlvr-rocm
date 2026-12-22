@@ -1,0 +1,16 @@
+title: Registry Key Modification by LSASS
+id: 0c6e5b2a-5f6d-4e6a-8b5a-3c5f5b6c5b6c
+status: experimental
+description: Detects potential lateral movement via registry key modification by LSASS
+logsource:
+  product: windows
+  service: registry_event
+tags:
+  - attack.t1021
+detection:
+  selection:
+    Image: C:\windows\system32\lsass.exe
+    EventType: (CreateKey or SetValue)
+    TargetObject|contains: '\System\CurrentControlSet\Services\W32Time'
+  condition: selection
+level: medium

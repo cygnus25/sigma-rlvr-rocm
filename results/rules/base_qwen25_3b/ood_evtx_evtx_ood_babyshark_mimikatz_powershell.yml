@@ -1,0 +1,18 @@
+id: "windows-image-load-crypto"
+title: "Windows Image Load - Credential Access Attempt"
+description: "Detects suspicious image load events that may indicate credential access attempts."
+status: "active"
+version: "1.0"
+tags:
+  - attack.t1003
+  - detection
+logsource:
+  product: windows
+  category: image_load
+detection:
+  condition: >
+    (
+      (Image = "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" AND
+       ImageLoaded =~ "(?i)^(?:cryptdll|hid|winscard).dll$")
+    )
+  level: high

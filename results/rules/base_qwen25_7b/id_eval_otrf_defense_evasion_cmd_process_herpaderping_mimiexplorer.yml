@@ -1,0 +1,19 @@
+title: Registry key modification by malicious process
+id: 0c8a2b7e-4f8a-4f8a-b8a2-7e4f8a2b8a7e
+status: test
+description: Detects registry key modifications performed by suspicious processes indicative of defense evasion.
+logsource:
+    product: windows
+    service: registry_event
+    category: registry_modification
+tags:
+    - attack.t1562
+detection:
+    selection:
+        EventType: ['SetValue', 'CreateKey']
+        TargetObject:
+            - 'HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-3940915590-64593676-1414006259-500\\Device\\HarddiskVolume2\\Users\\%USER%\\Desktop\\%USER%.exe'
+            - 'HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-3940915590-64593676-1414006259-500\\SequenceNumber'
+            - 'HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Desktop\\NameSpace'
+    condition: selection.EventType and selection.TargetObject
+level: high

@@ -1,0 +1,26 @@
+title: Suspicious Process Execution from Unusual Parent
+id: 0c6d9b2a-5f3a-4e8a-8d1b-3f4c5e6b7ccc
+status: experimental
+description: Detects suspicious process execution from an unusual parent process, indicative of persistence techniques.
+logsource:
+  product: windows
+  service: process_creation
+tags:
+  - attack.persistence
+  - attack.t1547
+detection:
+  selection:
+    ParentImage: 
+      - '*\Downloads\*'
+      - '*\AppData\Local\Temp\*'
+      - '*\ProgramData\*'
+      - '*\Users\Public\*'
+    Image: 
+      - '*\Windows\System32\calc.exe'
+      - '*\Windows\SysWOW64\calc.exe'
+      - '*\Windows\System32\cmd.exe'
+      - '*\Windows\SysWOW64\cmd.exe'
+      - '*\Windows\System32\powershell.exe'
+      - '*\Windows\SysWOW64\powershell.exe'
+  condition: selection
+level: medium

@@ -1,0 +1,23 @@
+title: Detect Persistence via Registry Manipulation
+id: 0day
+status: test
+description: Detects attempts to manipulate registry keys that could be used for persistence.
+logsource:
+    product: windows
+    service: process_creation
+    category: process_creation
+tags:
+    - attack.t1547
+detection:
+    selection:
+        CommandLine: |
+            *add* "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SilentProcessExit\\*"
+            *add* "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\*"
+            *add* "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\*"
+            *add* "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunServices\\*"
+            *add* "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunServicesOnce\\*"
+            *add* "HKLM\\SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Run\\*"
+            *add* "HKLM\\SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\RunServices\\*"
+            *add* "HKLM\\SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\RunServicesOnce\\*"
+    condition: selection(CommandLine)
+level: high

@@ -1,0 +1,20 @@
+title: Registry Key Modification by Explorer
+id: 0c1b2d5a-5f3a-4e8b-8d9c-1234567890ab
+status: experimental
+description: Detects suspicious registry key modifications by Explorer process
+logsource:
+  product: windows
+  service: registry_event
+tags:
+  - attack.t1087
+detection:
+  selection:
+    EventID: 12
+    Image: '*\Explorer.EXE'
+    TargetObject: '*\Software\Microsoft\Windows\CurrentVersion\*'
+  selection2:
+    EventID: 13
+    Image: '*\Explorer.EXE'
+    TargetObject: '*\Software\Microsoft\Windows\CurrentVersion\*'
+  condition: (selection or selection2)
+level: medium

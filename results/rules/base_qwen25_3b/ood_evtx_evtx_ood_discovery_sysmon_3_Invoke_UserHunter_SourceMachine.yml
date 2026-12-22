@@ -1,0 +1,23 @@
+id: 12345
+title: Detect potential SMB Discovery Activity
+description: >
+    This rule detects potential SMB (Server Message Block) discovery activity by analyzing network connections initiated by SYSTEM or administrative users.
+status: draft
+logsource:
+  product: windows
+  category: network_connection
+tags:
+  - attack.t1087
+detection:
+  condition: |
+    (Image == "System" && (
+        (CommandLine contains "net use") ||
+        (CommandLine contains "net share") ||
+        (CommandLine contains "smbclient")
+    )) ||
+    (CommandLine contains "powershell.exe" && (
+        (TargetObject contains "\\") ||
+        (TargetObject contains "smb://") ||
+        (TargetObject contains "smbclient")
+    ))
+level: high

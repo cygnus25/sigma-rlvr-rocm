@@ -1,0 +1,19 @@
+title: Detect Registry Key Deletion for Defense Evasion
+id: 0c1b8a4f-5f3d-4e8a-8d1a-6f5b3b2c5b6e
+status: experimental
+description: Detects potential defense evasion via registry key deletion
+logsource:
+  product: windows
+  service: registry_event
+tags:
+  - attack.t1562
+detection:
+  selection:
+    EventType: [DeleteKey, DeleteValue]
+    TargetObject|contains: '\SOFTWARE\Microsoft\Windows\'
+  filter:
+    Image: 
+      - 'C:\\windows\\system32\\svchost.exe'
+      - 'C:\\windows\\servicing\\TrustedInstaller.exe'
+  condition: selection and not filter
+level: medium

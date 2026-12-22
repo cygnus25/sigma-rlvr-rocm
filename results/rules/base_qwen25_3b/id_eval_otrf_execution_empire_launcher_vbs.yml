@@ -1,0 +1,21 @@
+id: execution-t1059
+title: Execution of PowerShell via WScript or WindowsPowerShell
+status: draft
+description: >
+  Detects execution of PowerShell via WScript or WindowsPowerShell, indicative of the 'Execution' tactic.
+  This rule is crafted to minimize false positives against clean Windows baseline telemetry.
+  It targets process creation events where PowerShell is invoked by WScript or another PowerShell instance.
+  The rule leverages specific behavioral fields to identify the behavior associated with this tactic.
+  It also includes the MITRE attack tag `attack.t1059` to ensure it aligns with the specified tactic.
+tags:
+  - attack.t1059
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  condition: |
+    (NewProcessName="C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" OR NewProcessName="C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe")
+    AND (
+      ParentProcessName="C:\\Windows\\System32\\wscript.exe" OR ParentProcessName="C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    )
+  level: high

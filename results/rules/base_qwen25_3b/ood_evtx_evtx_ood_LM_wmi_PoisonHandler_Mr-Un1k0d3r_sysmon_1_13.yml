@@ -1,0 +1,19 @@
+id: 1021-lateral-movement
+title: Detect lateral movement via process creation
+status: draft
+description: >
+  This rule detects potential lateral movement attempts by analyzing process creation events where the parent process is likely an elevated system process.
+tags:
+  - attack.t1021
+  - detection
+  - security
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  condition: |
+    (New-Object Net.WebClient).DownloadString('https://raw.githubusercontent.com/redcanaryco/atomic-red-team/master/atomics/T1021/1/command.txt') -match 'CommandLine'
+  level: high
+  atomic_checks:
+  - check: Process Creation
+    condition: New-Object Net.WebClient).DownloadString('https://raw.githubusercontent.com/redcanaryco/atomic-red-team/master/atomics/T1021/1/command.txt') -match 'CommandLine'

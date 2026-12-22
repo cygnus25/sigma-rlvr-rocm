@@ -1,0 +1,24 @@
+id: "windows_persistence_microsoft_script_execution_2023"
+title: "Microsoft Script Execution Detected - Potential Persistence Mechanism"
+description: "This rule detects potential persistence mechanisms involving Microsoft PowerShell scripts."
+status: "draft"
+version: "1.0"
+author: "SOC-Security"
+logsource:
+  product: "windows"
+  category: "ps_script"
+  service: "security"
+tags:
+  - tag_attack_t1547
+detection:
+  condition: >
+    (Image == "powershell.exe" AND
+     (CommandLine =~ /xActiveDirectory|MSFT_ScriptResourceStrings.psd1|ConvertFrom-StringData/ AND
+      TargetObject =~ /Microsoft.PowerShell.Core/ AND
+      ParentImage == "System" AND
+      GrantedAccess == "0x20000") OR
+     (ScriptBlockText =~ /Localized|ConvertFrom-StringData/ AND
+      TargetObject =~ /Microsoft.PowerShell.Core/ AND
+      ParentImage == "System" AND
+      GrantedAccess == "0x20000"))
+level: "high"

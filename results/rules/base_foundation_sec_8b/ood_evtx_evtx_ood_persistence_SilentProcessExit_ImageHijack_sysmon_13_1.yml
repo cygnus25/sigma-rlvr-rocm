@@ -1,0 +1,18 @@
+title: Registry Persistence via reg.exe
+id: 0c6e5b2a-5f6d-4e2a-8d1a-3c5f5b6c5b6c
+status: experimental
+description: Detects potential persistence via registry modifications using reg.exe
+logsource:
+  product: windows
+  service: sysmon
+  category: process_creation
+tags:
+  - attack.persistence
+  - attack.t1547
+detection:
+  selection:
+    Image: C:\Windows\System32\reg.exe
+    CommandLine|contains: 'add'
+    TargetObject|re: 'HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SilentProcessExit'
+  condition: selection
+level: medium

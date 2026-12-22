@@ -1,0 +1,20 @@
+id: 1547-registry-persistence
+title: Persistence via Registry Key Creation or Value Set
+status: draft
+description: >
+    Detects persistence mechanisms via registry key creation or value set by analyzing Sysmon events related to registry operations.
+tags:
+  - attack.t1547
+  - detection
+  - persistence
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  condition: |
+    (EventID: 12 AND (
+        (TargetObject contains "CreateKey" AND Image not in ["System", "smss.exe", "wininit.exe", "services.exe", "lsass.exe", "smartscreen.exe"])
+        OR
+        (TargetObject contains "SetValue" AND Image not in ["System", "smss.exe", "wininit.exe", "services.exe", "lsass.exe", "smartscreen.exe"])
+    ))
+  level: high

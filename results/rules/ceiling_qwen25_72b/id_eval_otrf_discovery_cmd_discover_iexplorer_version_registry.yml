@@ -1,0 +1,19 @@
+title: Suspicious Registry Key Creation or Modification for Discovery
+id: 1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p
+status: experimental
+description: Detects suspicious registry key creation or modification that may indicate discovery activities, such as querying user activity or application usage.
+logsource:
+  product: windows
+  service: sysmon
+  category: registry_event
+tags:
+  - attack.discovery
+  - attack.t1087
+detection:
+  selection:
+    Image: 'C:\windows\Explorer.EXE'
+    TargetObject|endswith:
+      - '\ActivityDataModel\ReaderRevisionInfo\'
+      - '\Explorer\FeatureUsage\AppSwitched\'
+  condition: selection
+level: medium

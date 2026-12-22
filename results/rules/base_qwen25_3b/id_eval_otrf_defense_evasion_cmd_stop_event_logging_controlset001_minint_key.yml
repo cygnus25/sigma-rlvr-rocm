@@ -1,0 +1,18 @@
+id: 1562-defense-evasion
+title: Detect process creation with unusual command line arguments indicative of defense evasion (T1562)
+status: draft
+description: >
+    This rule detects process creation events where the command line arguments suggest potential defense evasion techniques.
+tags:
+  - attack.t1562
+  - detect
+  - defense_evasion
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  condition: |
+    (Image="C:\\Windows\\WinSxS\\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.18362.30_none_788560eb0ef1f3b0\\TiWorker.exe" AND ScriptBlockText="-Embedding") OR 
+    (Image="C:\\Windows\\System32\\taskhostw.exe" AND ScriptBlockText="Install $(Arg0)") OR 
+    (Image="C:\\Windows\\System32\\slui.exe" AND ScriptBlockText="-Embedding")
+level: high

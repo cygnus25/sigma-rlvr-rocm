@@ -1,0 +1,17 @@
+title: Lateral Movement via Remote Command Execution
+id: 0day
+status: experimental
+description: Detects process creation events where a command line includes a remote system name indicative of lateral movement.
+logsource:
+    product: windows
+    service: process_creation
+    category: process_creation
+tags:
+    - attack.t1021
+detection:
+    selection:
+        CommandLine: |
+            *\\*
+            * \\*
+    condition: selection.CommandLine
+level: high

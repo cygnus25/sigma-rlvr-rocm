@@ -1,0 +1,20 @@
+title: Registry Key Creation for Persistence
+id: 0c4f5b2a-5f6d-4e8a-8d1a-3b3f5c5f3d6e
+status: experimental
+description: Detects creation of registry keys which may indicate persistence techniques.
+logsource:
+  product: windows
+  service: registry_event
+tags:
+  - attack.persistence
+  - attack.t1547
+detection:
+  selection:
+    EventType: [CreateKey, SetValue]
+    TargetObject|contains: '\Software\'
+  filter:
+    Image|endswith: '\System32\WindowsPowerShell\v1.0\powershell.exe'
+    Image|endswith: '\ADWS\Microsoft.ActiveDirectory.WebServices.exe'
+    Image|endswith: '\System32\svchost.exe'
+  condition: selection and not filter
+level: medium

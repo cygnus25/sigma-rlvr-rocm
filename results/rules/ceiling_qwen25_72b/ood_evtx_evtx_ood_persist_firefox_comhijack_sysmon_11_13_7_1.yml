@@ -1,0 +1,16 @@
+title: Suspicious Process Creation for Persistence
+id: 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
+status: experimental
+description: Detects suspicious process creation that may indicate persistence mechanisms, such as command execution from unusual parent processes.
+logsource:
+  product: windows
+  service: process_creation
+tags:
+  - attack.persistence
+  - attack.t1547
+detection:
+  selection:
+    CommandLine|endswith: ".bat"
+    ParentImage|endswith: ".exe"
+  condition: selection
+level: medium

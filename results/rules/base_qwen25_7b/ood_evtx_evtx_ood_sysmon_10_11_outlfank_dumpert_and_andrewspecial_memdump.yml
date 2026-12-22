@@ -1,0 +1,16 @@
+title: LSASS Process Access with Suspicious GrantedAccess
+id: 0day
+status: experimental
+description: Detects process access to LSASS with suspicious GrantedAccess that may indicate credential access.
+logsource:
+    product: windows
+    service: process_access
+    category: process_creation
+tags:
+    - attack.t1003
+detection:
+    selection:
+        TargetImage: 'C:\\Windows\\system32\\lsass.exe'
+        GrantedAccess: 0x001fffff
+    condition: selection
+level: high

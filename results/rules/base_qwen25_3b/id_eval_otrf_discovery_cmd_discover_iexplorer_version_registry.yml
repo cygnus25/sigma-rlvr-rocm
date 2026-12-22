@@ -1,0 +1,21 @@
+id: 1087-discovery
+title: Discovery - Registry Key Creation or Modification
+status: draft
+description: >
+    Detects registry key creation or modification by the explorer process, indicative of discovery tactics.
+tags:
+  - attack.t1087
+  - detection
+  - registry
+  - windows
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  condition: |
+    (Image == "C:\\windows\\Explorer.EXE" 
+    && (
+        (EventType == "CreateKey" && TargetObject) 
+        || (EventType == "SetValue" && TargetObject)
+    ))
+  level: high

@@ -1,0 +1,17 @@
+title: PowerShell Loading DLLs from Suspicious Locations
+id: 0c1b8a4f-5f3d-4e9a-8d1a-6f3b7b2c5c6d
+status: experimental
+description: Detects PowerShell loading DLLs from suspicious locations indicative of credential access techniques.
+logsource:
+  product: windows
+  service: sysmon
+  category: image_load
+tags:
+  - attack.t1003
+detection:
+  selection:
+    Image: '*\WindowsPowerShell\v1.0\powershell.exe'
+    ImageLoaded: '*\System32\*.dll'
+    Signed: 'false'
+  condition: selection
+level: medium

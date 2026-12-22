@@ -1,0 +1,17 @@
+---
+title: Registry Persistence via SetValue
+id: 0c1d6b2a-5f3a-4e8a-8d1a-6f5b3c4e5d6f
+status: experimental
+description: Detects potential defense evasion via registry persistence using SetValue
+logsource:
+  product: windows
+  service: registry_event
+tags:
+  - attack.defense_evasion
+  - attack.t1562
+detection:
+  selection:
+    EventType: SetValue
+    TargetObject|contains: '\State\UserSettings'
+  condition: selection
+level: medium

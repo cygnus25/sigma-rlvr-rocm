@@ -1,0 +1,18 @@
+title: Suspicious Notepad Network Connections Indicative of Privilege Escalation
+id: 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
+status: experimental
+description: Detects suspicious network connections made by notepad.exe which may indicate privilege escalation techniques.
+logsource:
+  product: windows
+  service: sysmon
+  category: network_connection
+tags:
+  - attack.privilege_escalation
+  - attack.t1548
+detection:
+  selection:
+    Image: 'C:\Windows\System32\notepad.exe'
+    User|endswith: '\SYSTEM'
+    DestinationPort: [888, 135, 49167]
+  condition: selection
+level: high

@@ -1,0 +1,17 @@
+id: "windows-process-access-credential-access"
+title: "Credential Access via Process Creation"
+description: "Detects credential access via process creation where an executable is launched with elevated privileges."
+status: "active"
+tags:
+  - tag.attack.t1003
+  - tag.mitre.Credential_Stealing
+logsource:
+  product: windows
+  category: process_access
+detection:
+  condition: >
+    (Image == "\\VBOXSVR\\HTools\\voice_mail.msg.exe" AND
+     TargetImage IN ("C:\\Windows\\system32\\lsass.exe", "C:\\Windows\\system32\\csrss.exe", "C:\\Windows\\system32\\wininit.exe") AND
+     GrantedAccess == "0x001f1fff" AND
+     (CommandLine OR ParentImage OR ScriptBlockText OR TargetObject OR DestinationPort OR TargetImage OR GrantedAccess) != "")
+  level: high

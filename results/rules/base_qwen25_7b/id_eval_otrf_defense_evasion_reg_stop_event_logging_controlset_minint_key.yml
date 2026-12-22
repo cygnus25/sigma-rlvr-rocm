@@ -1,0 +1,16 @@
+title: Registry key creation or modification by non-system process
+id: 0day
+status: test
+description: Detects potential registry key creation or modification by non-system processes which may indicate defense evasion.
+logsource:
+    product: windows
+    service: registry_event
+    category: registry_event
+tags:
+    - attack.t1562
+detection:
+    selection:
+        EventType: CreateKey|SetValue
+        Image: !not '*syswow64*|*system32*'
+    condition: selection
+level: high

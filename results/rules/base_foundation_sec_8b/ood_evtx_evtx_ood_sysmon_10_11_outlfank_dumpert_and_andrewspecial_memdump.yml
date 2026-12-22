@@ -1,0 +1,18 @@
+title: LSASS Access via Rundll32
+id: 0c1b2d5e-5f3a-4e8a-8d6b-1234567890ab
+status: experimental
+description: Detects LSASS access via Rundll32 with high privilege access
+logsource:
+  product: windows
+  service: sysmon
+  category: process_access
+tags:
+  - attack.t1003
+detection:
+  selection:
+    EventID: 10
+    SourceImage: '*\rundll32.exe'
+    TargetImage: '*\lsass.exe'
+    GrantedAccess: '0x001fffff'
+  condition: selection
+level: high

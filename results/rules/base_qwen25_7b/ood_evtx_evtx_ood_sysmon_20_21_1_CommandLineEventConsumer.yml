@@ -1,0 +1,17 @@
+title: WMI Filter Deletion for Persistence
+id: 0day
+status: test
+description: Detects the deletion of WMI filters which is a common technique for persistence.
+logsource:
+    product: windows
+    service: process_creation
+    category: process_creation
+tags:
+    - attack.t1547
+detection:
+    selection:
+        CommandLine: |
+            "C:\\Windows\\System32\\wbem\\WMIC.exe" /namespace:"\\root\\subscription" PATH __EventFilter WHERE Name=%*
+            "C:\\Windows\\System32\\wbem\\WMIC.exe" /namespace:"\\root\\subscription" PATH CommandLineEventConsumer WHERE Name=%*
+    condition: selection.CommandLine
+level: high

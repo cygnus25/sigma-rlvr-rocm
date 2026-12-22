@@ -1,0 +1,16 @@
+title: Registry Key Creation for Lateral Movement
+id: 0c1b2d5e-1234-5678-9a0b-cdef12345678
+status: experimental
+description: Detects suspicious registry key creation which may indicate lateral movement
+logsource:
+  product: windows
+  service: registry_event
+tags:
+  - attack.t1021
+detection:
+  selection:
+    EventType: CreateKey
+    TargetObject|contains: '\System\CurrentControlSet\Services\Tcpip\Parameters'
+    Image|endswith: '\sqlservr.exe'
+  condition: selection
+level: medium

@@ -1,0 +1,16 @@
+title: Suspicious Registry Modification for Persistence
+id: 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
+status: experimental
+description: Detects suspicious registry modifications that could be used for persistence, specifically adding or modifying registry keys in SilentProcessExit.
+logsource:
+  product: windows
+  service: process_creation
+tags:
+  - attack.persistence
+  - attack.t1547
+detection:
+  selection:
+    Image: 'C:\Windows\System32\reg.exe'
+    CommandLine|contains: 'HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SilentProcessExit'
+  condition: selection
+level: high

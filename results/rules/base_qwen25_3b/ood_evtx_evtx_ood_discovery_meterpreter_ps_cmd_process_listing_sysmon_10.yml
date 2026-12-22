@@ -1,0 +1,20 @@
+id: "discovery-mitigation-001"
+title: "Process Discovery via Access"
+status: "active"
+description: "Detects process discovery via access to system binaries or other processes."
+logsource:
+  product: windows
+  category: process_access
+tags:
+  - attack.t1087
+detection:
+  condition: >
+    (EventID: 10
+    && (
+      (CommandLine contains "svchost.exe" or CommandLine contains "csrss.exe")
+      || (TargetObject contains "C:\\Windows\\System32\\")
+      || (TargetObject contains "C:\\Windows\\System32\\AcLayers.DLL")
+      || (TargetObject contains "C:\\Users\\IEUser\\AppData\\Local\\Programs\\Opera\\launcher.exe")
+    )
+    && GrantedAccess: 0x00001410)
+  level: high

@@ -1,0 +1,21 @@
+id: 0c6e5a4f-5f9a-4e8a-8d1a-3b3f5b6c5d67
+title: PowerShell Script Block Persistence
+status: experimental
+description: Detects the execution of potentially malicious PowerShell script blocks for persistence
+logsource:
+  product: windows
+  service: ps_script
+tags:
+  - attack.persistence
+  - attack.t1547
+detection:
+  selection:
+    ScriptBlockText:
+      - '*ModuleVersion*'
+      - '*GUID*'
+      - '*Author*'
+      - '*CompanyName*'
+      - '*Copyright*'
+      - '*Description*'
+  condition: selection
+level: medium

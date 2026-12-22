@@ -1,0 +1,23 @@
+title: Suspicious PowerShell Script Block Execution
+id: 1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p
+status: experimental
+description: Detects suspicious PowerShell script blocks that may be indicative of persistence mechanisms.
+logsource:
+  product: windows
+  service: ps_script
+tags:
+  - attack.persistence
+  - attack.t1547
+detection:
+  selection:
+    ScriptBlockText|contains:
+      - "ModuleVersion"
+      - "GUID"
+      - "Author"
+      - "CompanyName"
+      - "Copyright"
+      - "Description"
+      - "Localized messages"
+      - "ConvertFrom-StringData"
+  condition: selection
+level: medium

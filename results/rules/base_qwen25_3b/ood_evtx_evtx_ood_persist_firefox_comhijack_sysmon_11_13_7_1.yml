@@ -1,0 +1,20 @@
+id: 1547-001
+title: Detect process creation of known malicious or suspicious executables associated with persistence tactic
+description: >
+    This rule detects process creation of known malicious or suspicious executables that may be used in persistence techniques.
+status: draft
+version: '1'
+author: SeniorSOCDetectionEngine
+tags:
+  - attack.t1547
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  condition: |
+    (Image.keyword = "C:\\Windows\\System32\\calc.exe" OR Image.keyword = "C:\\Program Files\\Mozilla Firefox\\firefox.exe") AND (
+        CommandLine.match("calc.exe" OR "firefox.exe") OR
+        ParentImage.match("C:\\Program Files\\Mozilla Firefox\\firefox.exe") OR
+        TargetObject.match("C:\\Program Files\\Mozilla Firefox\\firefox.exe")
+    )
+  level: high

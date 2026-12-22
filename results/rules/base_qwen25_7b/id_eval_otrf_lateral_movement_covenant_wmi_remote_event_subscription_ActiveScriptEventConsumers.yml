@@ -1,0 +1,21 @@
+title: Lateral Movement via Registry Key Creation and Modification
+id: 0day
+status: experimental
+description: Detects potential lateral movement by monitoring registry key creation and modification events.
+logsource:
+    product: windows
+    service: registry_event
+    category: registry_event
+tags:
+    - attack.t1021
+detection:
+    selection:
+        EventType: 
+            - CreateKey
+            - SetValue
+        TargetObject:
+            has:
+                - SecureTimeLimits
+                - TranscodedImageCount
+    condition: selection
+level: high

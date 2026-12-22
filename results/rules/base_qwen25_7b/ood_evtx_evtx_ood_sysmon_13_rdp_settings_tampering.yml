@@ -1,0 +1,16 @@
+title: Detect Process Creation with Suspicious Command Line Arguments for Defense Evasion
+id: 0day
+status: test
+description: Detects process creation events with command line arguments indicative of defense evasion techniques.
+logsource:
+    product: windows
+    service: process_creation
+    category: process_creation
+tags:
+    - attack.t1562
+detection:
+    selection:
+        CommandLine: |
+            *RDPWInst* | *install.bat* | *UI0Detect* | *-Embedding* | *-i -o*
+    condition: selection(CommandLine)
+level: high

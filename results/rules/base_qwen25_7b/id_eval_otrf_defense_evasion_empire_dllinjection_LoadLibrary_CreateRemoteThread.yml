@@ -1,0 +1,19 @@
+title: Suspicious Registry Deletion by TrustedInstaller
+id: 0day
+status: experimental
+description: Detects suspicious registry deletions involving TrustedInstaller or system executables.
+logsource:
+    category: registry_event
+    product: windows
+detection:
+    selection:
+        EventType: DeleteKey|DeleteValue
+        Image: 'C:\\windows\\servicing\\TrustedInstaller.exe'|'C:\\windows\\system32\\svchost.exe'
+        TargetObject:
+            - 'HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Component Based Servicing\\TiRunning'
+            - 'HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\VolatileNotifications\\*'
+            - 'HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\History'
+    condition: selection
+level: high
+tags:
+    - attack.t1562

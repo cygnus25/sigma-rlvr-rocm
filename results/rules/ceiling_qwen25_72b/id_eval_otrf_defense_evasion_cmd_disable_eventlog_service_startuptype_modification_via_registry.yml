@@ -1,0 +1,16 @@
+title: Registry Modification to Disable Windows Services
+id: 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
+status: experimental
+description: Detects the modification of registry keys to disable Windows services, which is a common technique for defense evasion.
+logsource:
+  product: windows
+  service: process_creation
+tags:
+  - attack.defense_evasion
+  - attack.t1562
+detection:
+  selection:
+    Image: 'C:\Windows\System32\reg.exe'
+    CommandLine|contains: 'HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\EventLog'
+  condition: selection
+level: medium

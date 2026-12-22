@@ -1,0 +1,17 @@
+title: Suspicious Registry Modification in DeliveryOptimization
+id: 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
+status: experimental
+description: Detects suspicious registry modifications in the DeliveryOptimization key, which may indicate lateral movement techniques.
+logsource:
+  product: windows
+  service: sysmon
+  category: registry_event
+tags:
+  - attack.lateral_movement
+  - attack.t1021
+detection:
+  selection:
+    TargetObject: 'HKU\\S-1-5-20\\Software\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\*'
+    Image: 'C:\\windows\\System32\\svchost.exe'
+  condition: selection
+level: medium

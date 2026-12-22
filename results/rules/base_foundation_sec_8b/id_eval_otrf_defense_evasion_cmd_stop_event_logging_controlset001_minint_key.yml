@@ -1,0 +1,18 @@
+title: Suspicious Windows Modules Installer Worker Execution
+id: 0c1b8a4f-5f3d-4e8a-8c5a-6f9b3e4d5b6c
+status: experimental
+description: Detects suspicious Windows Modules Installer Worker execution which could be used for defense evasion.
+logsource:
+  product: windows
+  service: sysmon
+  category: process_creation
+tags:
+  - attack.defense_evasion
+  - attack.t1562
+detection:
+  selection:
+    Image|endswith: '\TiWorker.exe -Embedding'
+    ParentImage: '\System32\svchost.exe'
+    CommandLine: '* -Embedding'
+  condition: selection
+level: medium

@@ -1,0 +1,22 @@
+id: 1562-process_creation
+title: Detect process creation with suspicious command line arguments or parent process
+status: draft
+description: >
+  This rule detects process creation with command lines that may indicate evasion techniques,
+  such as using unusual command line arguments or parent processes known to be used in
+  defense evasion.
+logsource:
+  product: windows
+  category: process_creation
+tags:
+  - attack.t1562
+detection:
+  condition: |
+    (NewProcessName | CommandLine) | contains ("dllhost.exe")
+    or
+    (NewProcessName | CommandLine) | contains ("MusNotificationUx.exe")
+    or
+    (ParentImage | ParentCommandLine) | contains ("svchost.exe")
+    or
+    (ParentImage | ParentCommandLine) | contains ("services.exe")
+  level: high

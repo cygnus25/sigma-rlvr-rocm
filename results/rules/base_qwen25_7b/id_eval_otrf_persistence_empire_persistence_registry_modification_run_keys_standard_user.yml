@@ -1,0 +1,21 @@
+title: Detect PowerShell scripts with potential persistence mechanisms
+id: 0b0f8e2a-4b5c-4d6e-b789-cd5e4d3a2b1c
+status: experimental
+description: Detects PowerShell scripts that may be used for persistence by analyzing verbose logging and localized strings.
+logsource:
+    product: windows
+    service: ps_script
+    category: script_block
+tags:
+    - attack.t1547
+detection:
+    selection:
+        ScriptBlockText:
+            - '*ModuleVersion*'
+            - '*ConvertFrom-StringData*'
+            - '*RoleNotFoundError*'
+            - '*InvalidDomainError*'
+            - '*ExistingDomainMemberError*'
+            - '*InvalidCredentialError*'
+    condition: selection.ScriptBlockText
+level: high

@@ -1,0 +1,17 @@
+title: Suspicious Service Host Launch with Unusual Command Line
+id: 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
+status: experimental
+description: Detects unusual command line arguments for svchost.exe which may indicate persistence mechanisms.
+logsource:
+  product: windows
+  service: process_creation
+tags:
+  - attack.persistence
+  - attack.t1547
+detection:
+  selection:
+    Image: 'C:\Windows\System32\svchost.exe'
+    CommandLine|contains: '-k'
+    CommandLine|contains: '-s'
+  condition: selection
+level: medium

@@ -1,0 +1,19 @@
+id: 1021-lateral-movement
+title: Lateral Movement - CreateKey Registry Event
+status: draft
+description: Detects lateral movement through registry key creation events.
+logsource:
+  product: windows
+  category: registry_event
+  service: security
+tags:
+  - attack.t1021
+detection:
+  condition: |
+    (EventID == 12 AND Image != "C:\\Windows\\System32\\svchost.exe" AND Image != "C:\\Windows\\Explorer.exe" AND Image != "C:\\Windows\\System32\\wscript.exe" AND Image != "C:\\Windows\\System32\\cscript.exe")
+    OR
+    (EventID == 12 AND Image == "C:\\Windows\\System32\\svchost.exe" AND ParentImage != "C:\\Windows\\System32\\svchost.exe" AND TargetObject != "HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters")
+    OR
+    (EventID == 12 AND Image == "C:\\Windows\\System32\\wscript.exe" AND ParentImage != "C:\\Windows\\System32\\wscript.exe" AND TargetObject != "HKU\\S-1-5-80-1184457765-4068085190-3456807688-2200952327-3769537534\\Software")
+    OR
+    (EventID == 12 AND Image == "C:\\Windows\\System32\\cscript.exe" AND ParentImage != "C:\\Windows\\System32\\cscript.exe" AND TargetObject != "HKU\\S-1-5-80-1184457765-4068085190-3456807688-2200952327-3769537534\\Software\\Microsoft\\SystemCertificates\\Disallowed\\CTLs")

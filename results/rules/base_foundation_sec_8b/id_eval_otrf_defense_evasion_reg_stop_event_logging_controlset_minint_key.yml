@@ -1,0 +1,17 @@
+title: Registry Key Creation for Defense Evasion
+id: 0c1b8a4f-5f3d-4e6a-8d1a-6b2c3f4e5678
+status: experimental
+description: Detects suspicious registry key creation for defense evasion
+logsource:
+  product: windows
+  service: registry_event
+tags:
+  - attack.t1562
+detection:
+  selection:
+    EventType: [CreateKey]
+    Image: 
+      - '*\SystemApps\Microsoft.Windows.AppRep.ChxApp_cw5n1h2txyewy\CHXSmartScreen.exe'
+      - '*\Explorer.EXE'
+  condition: selection
+level: medium

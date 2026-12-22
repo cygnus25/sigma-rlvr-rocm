@@ -1,0 +1,15 @@
+title: Suspicious Network Connection to SMB Port
+id: 0c6d9a4f-5f3b-4e6a-8d1a-1234567890ab
+status: experimental
+description: Detects suspicious network connections to SMB port (445) which could indicate reconnaissance or lateral movement.
+logsource:
+  product: windows
+  service: network_connection
+tags:
+  - attack.t1087
+detection:
+  selection:
+    EventID: 3
+    DestinationPort: 445
+  condition: selection
+level: medium

@@ -1,0 +1,20 @@
+id: 1562-001
+title: Defense Evasion - Registry Key Creation
+status: draft
+description: >
+    Detects the creation of registry keys that may be used for defense evasion techniques.
+tags:
+  - attack.t1562
+  - detect
+  - security
+level: high
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  condition: |
+    (EventID = 12 AND Image = "C:\\windows\\system32\\svchost.exe" AND (
+        TargetObject = "HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows NT\\CurrentVersion\\HostActivityManager" OR
+        TargetObject = "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\CA" OR
+        TargetObject = "HKLM\\System\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL"
+    ))

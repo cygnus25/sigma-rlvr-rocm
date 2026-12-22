@@ -1,0 +1,18 @@
+title: Registry Persistence - Creation of Persistent Keys
+id: 0day
+status: test
+description: Detects the creation of registry keys that may indicate persistence mechanisms.
+logsource:
+    category: registry_event
+    product: windows
+detection:
+    selection:
+        EventType: CreateKey
+        TargetObject:
+            - "HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters"
+            - "HKLM\\SOFTWARE\\Policies\\Microsoft\\PeerDist"
+            - "HKU\\.DEFAULT\\System\\CurrentControlSet\\Control\\NetTrace"
+    condition: selection
+tags:
+    - attack.t1547
+level: high

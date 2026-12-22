@@ -1,0 +1,21 @@
+id: 1547-registry-silent-process-exit
+title: Persistence via Registry Silent Process Exit
+description: >
+    Detects registry modifications that enable persistence mechanisms by setting a key in the registry to enable silent process exit.
+status: draft
+tags:
+  - attack.t1547
+  - detection.risk.high
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  condition: |
+    (Image == "reg.exe" AND CommandLine == "reg add HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SilentProcessExit\\<target_process> /v ReportingMode /t REG_DWORD /d 1")
+    OR
+    (Image == "C:\\Windows\\System32\\Macromed\\Flash\\FlashPlayerUpdateService.exe" AND CommandLine == "FlashPlayerUpdateService.exe")
+    OR
+    (Image == "<malicious_image>" AND TargetObject == "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SilentProcessExit\\<target_process>")
+    OR
+    (Image == "<malicious_image>" AND ScriptBlockText =~ "(?i)add\s+HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SilentProcessExit\\<target_process>\\ReportingMode")
+  level: high

@@ -1,0 +1,17 @@
+title: Lateral Movement via Service Control Manager
+id: 5c2f5b4e-5a9a-4e8a-8c6a-6f4b5b6c7d8e
+status: experimental
+description: Detects lateral movement via service control manager (sc.exe) with remote service query
+logsource:
+  product: windows
+  service: process_creation
+tags:
+  - attack.lateral_movement
+  - attack.t1021
+detection:
+  selection:
+    Image|endswith: '\sc.exe'
+    CommandLine|contains: 'query'
+    CommandLine|contains: '\\'
+  condition: selection
+level: high

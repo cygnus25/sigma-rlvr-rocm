@@ -1,0 +1,16 @@
+title: LSASS Access by Unusual Process
+id: 0c1b2d5e-4f9a-4e8a-8d1b-1234567890ab
+status: experimental
+description: Detects LSASS access by unusual processes, indicative of credential access techniques.
+logsource:
+  product: windows
+  service: process_access
+tags:
+  - attack.t1003
+detection:
+  selection:
+    TargetImage: 'C:\\Windows\\system32\\lsass.exe'
+    GrantedAccess: '0x001f1fff'
+    SourceImage: '.*\\HTools\\.*\\.exe'
+  condition: selection
+level: high

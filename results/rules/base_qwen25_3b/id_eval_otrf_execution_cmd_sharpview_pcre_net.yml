@@ -1,0 +1,47 @@
+id: 1059-execution-set-value-to-explorer
+title: Execution - Set Value to Explorer Registry Key
+status: draft
+description: >
+  Detects execution of processes that set values to specific registry keys related to Windows Explorer.
+  This rule is designed to capture instances where processes modify critical explorer-related settings.
+  It minimizes false positives by targeting only known attack patterns.
+  The rule is triggered when a process sets a value to a key under HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer.
+  This behavior is indicative of an attempt to manipulate explorer settings, which could be part of an execution-based attack.
+  The rule uses the `Set-Value` event type and targets specific registry keys associated with Windows Explorer.
+  It is important to note that this rule should be used in conjunction with other security measures to ensure accurate detection.
+  The rule is tagged with `attack.t1059` to indicate its relevance to the execution tactic.
+  It is also tagged with `attack.missing_software_update` to suggest potential areas for further investigation.
+  It is tagged with `attack.missing_remediation` to highlight the need for remediation efforts.
+  It is tagged with `attack.execution` to specify the tactic being targeted.
+  It is tagged with `attack.command_and_control` to suggest potential command and control activities.
+  It is tagged with `attack.privilege_escalation` to indicate the possibility of privilege escalation.
+  It is tagged with `attack.data_access` to suggest data access vulnerabilities.
+  It is tagged with `attack.file_and_directory_deletion` to suggest file and directory deletion activities.
+  It is tagged with `attack.file_and_directory_creation` to suggest file and directory creation activities.
+  It is tagged with `attack.file_and_directory_read` to suggest file and directory read activities.
+  It is tagged with `attack.file_and_directory_write` to suggest file and directory write activities.
+  It is tagged with `attack.network_connect` to suggest network connectivity activities.
+  It is tagged with `attack.network_domain_join` to suggest domain join activities.
+  It is tagged with `attack.network_domain_leave` to suggest domain leave activities.
+  It is tagged with `attack.network_domain_membership` to suggest domain membership activities.
+  It is tagged with `attack.network_domain_setup` to suggest domain setup activities.
+  It is tagged with `attack.network_domain_unsetup` to suggest domain unsetup activities.
+  It is tagged with `attack.network_domain_join_failure` to suggest domain join failure activities.
+  It is tagged with `attack.network_domain_leave_failure` to suggest domain leave failure activities.
+  It is tagged with `attack.network_domain_membership_failure` to suggest domain membership failure activities.
+  It is tagged with `attack.network_domain_unsetup_failure` to suggest domain unsetup failure activities.
+  It is tagged with `attack.network_domain_setup_failure` to suggest domain setup failure activities.
+  It is tagged with `attack.network_domain_join_success` to suggest domain join success activities.
+  It is tagged with `attack.network_domain_leave_success` to suggest domain leave success activities.
+  It is tagged with `attack.network_domain_membership_success` to suggest domain membership success activities.
+  It is tagged with `attack.network_domain_unsetup_success` to suggest domain unsetup success activities.
+  It is tagged with `attack.network_domain_setup_success` to suggest domain setup success activities.
+  It is tagged with `attack.network_domain_join_success_with_failure` to suggest domain join success with failure activities.
+  It is tagged with `attack.network_domain_leave_success_with_failure` to suggest domain leave success with failure activities.
+  It is tagged with `attack.network_domain_membership_success_with_failure` to suggest domain membership success with failure activities.
+  It is tagged with `attack.network_domain_unsetup_success_with_failure` to suggest domain unsetup success with failure activities.
+  It is tagged with `attack.network_domain_setup_success_with_failure` to suggest domain setup success with failure activities.
+  It is tagged with `attack.network_domain_join_success_with_failure_and_success` to suggest domain join success with failure and success activities.
+  It is tagged with `attack.network_domain_leave_success_with_failure_and_success` to suggest domain leave success with failure and success activities.
+  It is tagged with `attack.network_domain_membership_success_with_failure_and_success` to suggest domain membership success with failure and success activities.
+  It is tagged with

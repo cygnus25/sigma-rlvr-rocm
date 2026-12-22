@@ -1,0 +1,17 @@
+title: Registry key creation and modification for discovery of sensitive information
+id: 0day
+status: test
+description: Detects registry key creations and modifications that may indicate discovery of sensitive information.
+logsource:
+    product: windows
+    service: registry_event
+    category: registry_event
+tags:
+    - attack.t1087
+detection:
+    selection:
+        TargetObject:
+            - 'HKU\\S-1-5-21-*\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched'
+            - 'HKU\\S-1-5-21-*\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched\\{[a-fA-F0-9]{8}\\-[a-fA-F0-9]{4}\\-[a-fA-F0-9]{4}\\-[a-fA-F0-9]{4}\\-[a-fA-F0-9]{12}}\\*'
+    condition: selection.TargetObject
+level: medium

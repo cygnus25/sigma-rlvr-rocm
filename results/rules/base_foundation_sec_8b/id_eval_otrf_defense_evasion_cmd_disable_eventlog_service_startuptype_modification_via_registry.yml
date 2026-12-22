@@ -1,0 +1,16 @@
+title: Suspicious Registry Modification via reg.exe
+id: 0c6e7b2a-5f6d-4e8a-8d1a-3f4b5c6d7e8f
+status: experimental
+description: Detects suspicious registry modifications using reg.exe
+logsource:
+  product: windows
+  service: process_creation
+tags:
+  - attack.defense_evasion
+  - attack.t1562
+detection:
+  selection:
+    Image: '*\reg.exe'
+    CommandLine|contains: 'ADD HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\EventLog'
+  condition: selection
+level: medium

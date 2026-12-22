@@ -1,0 +1,18 @@
+title: Suspicious PowerShell Execution from Script Interpreter
+id: 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
+status: experimental
+description: Detects suspicious PowerShell execution initiated by script interpreters like WScript or CScript, which may indicate obfuscated or malicious command execution.
+logsource:
+  product: windows
+  service: process_creation
+tags:
+  - attack.execution
+  - attack.t1059
+detection:
+  selection:
+    Image|endswith: \WindowsPowerShell\v1.0\powershell.exe
+    ParentImage|endswith:
+      - \WScript.exe
+      - \CScript.exe
+  condition: selection
+level: medium

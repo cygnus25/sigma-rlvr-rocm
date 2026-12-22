@@ -1,0 +1,21 @@
+title: Detect Process Creation with Suspicious CommandLine for Defense Evasion
+id: 0day
+status: experimental
+description: Detects process creation events with suspicious command line arguments indicative of defense evasion techniques.
+logsource:
+    product: windows
+    service: process_creation
+    category: process_creation
+tags:
+    - attack.t1562
+detection:
+    selection:
+        CommandLine: |
+            REG\s+ADD.*HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\EventLog
+            |i
+            consent\.exe\s+\d+\s+\d+\s+000001723AC37950
+            |i
+            conhost\.exe\s+\S+\s+-ForceV1
+            |i
+    condition: selection(CommandLine)
+level: high

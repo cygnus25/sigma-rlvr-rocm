@@ -1,0 +1,18 @@
+title: Suspicious DLL Host Process Creation
+id: 0day
+status: experimental
+description: Detects potential DLL injection or process hollowing by monitoring unusual DLL host process creations.
+logsource:
+    product: windows
+    service: process_creation
+    category: process_creation
+tags:
+    - attack.t1562
+detection:
+    selection:
+        CommandLine: |
+            * /Processid:*
+            * /NoActiveDesktop*
+            * /ClearActiveNotifications*
+    condition: selection
+level: high

@@ -1,0 +1,19 @@
+title: WMIC Persistence via Event Filter Deletion
+id: 0c6e5b2a-5f6d-4e8a-8d1a-3b3f5a4b5c6e
+status: experimental
+description: Detects WMIC usage to delete an event filter, which can be a sign of persistence technique.
+logsource:
+  product: windows
+  service: sysmon
+  category: process_creation
+tags:
+  - attack.persistence
+  - attack.t1547
+detection:
+  selection:
+    Image: C:\Windows\System32\wbem\WMIC.exe
+    CommandLine: |-
+      /namespace:"\\root\subscription" PATH __EventFilter WHERE Name="*"
+      DELETE
+  condition: selection
+level: high

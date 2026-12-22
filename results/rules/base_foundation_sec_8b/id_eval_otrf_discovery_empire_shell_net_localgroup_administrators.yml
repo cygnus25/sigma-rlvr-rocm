@@ -1,0 +1,21 @@
+---
+title: Registry Key Access by Unusual Parent Process
+id: 0c6d4b5e-5f9a-4e8a-8d1a-3b3f6c5b5b6c
+status: experimental
+description: Detects access to sensitive registry keys by unusual parent processes
+logsource:
+  product: windows
+  service: registry_event
+tags:
+  - attack.t1087
+detection:
+  selection:
+    EventID: 12
+    TargetObject|contains:
+      - 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Diagnostics\DiagTrack\SettingsRequests'
+      - 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\Connections'
+      - 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\VFUProvider'
+  filter:
+    Image: '*\System32\svchost.exe'
+  condition: selection and not filter
+level: medium

@@ -1,0 +1,21 @@
+title: Privilege Escalation via Network Connections - T1548
+id: 0day
+status: test
+description: Detects potential privilege escalation through network connections using notepad.exe as an example.
+logsource:
+    product: windows
+    service: sysmon
+    category: network_connection
+    enabled: true
+tags:
+    - attack.t1548
+detection:
+    selection:
+        Image: 'C:\\Windows\\System32\\notepad.exe'
+        ParentImage: 'C:\\Windows\\System32\\notepad.exe'
+        GrantedAccess: '0x1f01ff'
+        DestinationPort: '135|888'
+    condition: selection
+level: high
+falsepositives:
+    - Benign internal network connections

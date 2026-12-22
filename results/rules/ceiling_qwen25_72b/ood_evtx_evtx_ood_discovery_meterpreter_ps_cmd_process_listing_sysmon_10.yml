@@ -1,0 +1,24 @@
+title: Suspicious Process Access Indicative of Account Discovery
+id: 123e4567-e89b-12d3-a456-426614174000
+status: experimental
+description: Detects suspicious process access patterns that may indicate attempts to discover account information, such as accessing sensitive system processes with high privileges.
+logsource:
+  product: windows
+  service: process_access
+tags:
+  - attack.discovery
+  - attack.t1087
+detection:
+  selection:
+    SourceImage:
+      - '*\\m.exe'
+      - '*\\launcher.exe'
+    TargetImage:
+      - 'C:\\Windows\\System32\\svchost.exe'
+      - 'C:\\Windows\\system32\\csrss.exe'
+      - '*\\Temp\\*\\installer.exe'
+    GrantedAccess:
+      - '0x00001410'
+      - '0x001fffff'
+  condition: selection
+level: medium

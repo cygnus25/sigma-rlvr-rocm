@@ -1,0 +1,18 @@
+title: "Persistence - Windows Service Host Process Injection"
+id: 0day
+status: experimental
+description: "Detects potential persistence mechanisms by identifying unusual process creation events where a service host process is used as a parent to execute other processes."
+logsource:
+    product: windows
+    category: process_creation
+    service: sysmon
+tags:
+    - attack.t1547
+detection:
+    selection:
+        CommandLine: |
+            *svchost.exe* -k * | *wsqmcons.exe* | *UI0Detect.exe*
+        ParentImage: |
+            C:\\Windows\\System32\\services.exe
+    condition: selection.CommandLine and selection.ParentImage
+level: high

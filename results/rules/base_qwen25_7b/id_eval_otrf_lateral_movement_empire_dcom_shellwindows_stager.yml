@@ -1,0 +1,16 @@
+title: Lateral Movement - Registry Key Access for Delivery Optimization Usage
+id: 0day
+status: experimental
+description: Detects access to Delivery Optimization Usage registry keys which may indicate lateral movement.
+logsource:
+    product: windows
+    service: registry_event
+    category: registry_key
+tags:
+    - attack.t1021
+detection:
+    selection:
+        TargetObject:
+            - 'HKU\\S-1-5-20\\Software\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\Usage\\*'
+    condition: selection
+level: high

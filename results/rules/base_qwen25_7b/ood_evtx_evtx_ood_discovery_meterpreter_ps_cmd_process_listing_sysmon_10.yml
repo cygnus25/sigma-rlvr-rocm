@@ -1,0 +1,17 @@
+title: Discovery of Process Access to System Binaries
+id: 0day
+status: test
+description: Detects process access to system binaries that may indicate discovery activity.
+logsource:
+    product: windows
+    service: process_access
+    category: process_creation
+tags:
+    - attack.t1087
+detection:
+    selection:
+        TargetImage: |
+            C:\\Windows\\System32\\svchost.exe
+            | C:\\Windows\\System32\\csrss.exe
+    condition: selection.TargetImage
+level: high

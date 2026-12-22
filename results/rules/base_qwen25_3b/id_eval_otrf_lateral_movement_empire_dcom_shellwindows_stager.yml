@@ -1,0 +1,20 @@
+id: 1021-lateral-movement
+title: Delivery Optimization Usage Registry Key Modification
+status: draft
+description: >
+    Detects unauthorized modification of Delivery Optimization usage registry keys, indicative of lateral movement tactics.
+tags:
+  - attack.t1021
+  - detection
+  - security
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  condition: |
+    (TargetObject in ["HKU\\S-1-5-20\\Software\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\Usage\\LANConnectionCount",
+                      "HKU\\S-1-5-20\\Software\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\Usage\\PeerInfoCount",
+                      "HKU\\S-1-5-20\\Software\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\Usage\\DownloadMonthlyRateBkBps"]) &&
+    (Action equ "Write") &&
+    (Image not in ["C:\\Windows\\System32\\services.exe", "C:\\Windows\\System32\\svchost.exe"])
+level: high

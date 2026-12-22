@@ -1,0 +1,21 @@
+---
+title: Registry Key Creation by Unusual Parent Process
+id: 0c4d6b2a-5f9a-4e6e-8d1a-3f5b5b3c5d6e
+status: experimental
+description: Detects creation of registry keys by unusual parent processes, which may indicate defense evasion techniques.
+logsource:
+  product: windows
+  service: registry_event
+tags:
+  - attack.defense_evasion
+  - attack.t1562
+detection:
+  selection:
+    EventType: CreateKey
+    ParentImage: '*\svchost.exe'
+    TargetObject: 
+      - 'HKU\S-1-5-21-*\Software\Microsoft\Windows NT\CurrentVersion\*'
+      - 'HKLM\SOFTWARE\Microsoft\SystemCertificates\*'
+      - 'HKLM\System\CurrentControlSet\Control\SecurityProviders\SCHANNEL'
+  condition: selection
+level: medium

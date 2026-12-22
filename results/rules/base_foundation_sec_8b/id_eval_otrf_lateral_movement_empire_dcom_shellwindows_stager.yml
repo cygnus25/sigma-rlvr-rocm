@@ -1,0 +1,15 @@
+id: 0c1b8a4f-5f2b-4e6a-8d1a-1234567890ab
+title: Suspicious Registry Modification by Svchost
+status: experimental
+description: Detects potential lateral movement via registry modification by svchost.exe
+logsource:
+  product: windows
+  service: registry_event
+tags:
+  - attack.t1021
+detection:
+  selection:
+    TargetObject|contains: 'Software\Microsoft\Windows\CurrentVersion\DeliveryOptimization'
+    Image: C:\windows\System32\svchost.exe
+  condition: selection
+level: medium

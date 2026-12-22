@@ -1,0 +1,22 @@
+title: Suspicious Registry Modification for Lateral Movement
+id: 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
+status: experimental
+description: Detects suspicious registry modifications that may be indicative of lateral movement techniques.
+logsource:
+  product: windows
+  service: sysmon
+  category: registry_event
+tags:
+  - attack.lateral_movement
+  - attack.t1021
+detection:
+  selection:
+    Image:
+      - 'C:\windows\system32\lsass.exe'
+      - 'C:\windows\Explorer.EXE'
+    TargetObject|endswith:
+      - '\W32Time\SecureTimeLimits\RunTime'
+      - '\W32Time\SecureTimeLimits\SecureTimeLow'
+      - '\Control Panel\Desktop\TranscodedImageCount'
+  condition: selection
+level: medium

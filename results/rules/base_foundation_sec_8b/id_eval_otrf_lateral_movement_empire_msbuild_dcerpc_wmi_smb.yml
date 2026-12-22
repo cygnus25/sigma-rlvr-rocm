@@ -1,0 +1,16 @@
+title: Suspicious Child Process of MSBuild
+id: 0c2d6b5e-5f9a-4e5e-8c5a-6d4b5f3b3b3b
+status: experimental
+description: Detects suspicious child processes spawned by MSBuild, indicative of lateral movement
+logsource:
+  product: windows
+  service: process_creation
+tags:
+  - attack.lateral_movement
+  - attack.t1021
+detection:
+  selection:
+    ParentImage: C:\Windows\Microsoft.NET\Framework64\v4.0.30319\MSBuild.exe
+    Image|endswith: '\csc.exe'
+  condition: selection
+level: high

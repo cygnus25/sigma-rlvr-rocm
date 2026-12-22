@@ -1,0 +1,19 @@
+title: Registry key value set by malicious process
+id: 0day
+status: test
+description: Detects registry key value sets by processes that are not commonly associated with benign activity.
+logsource:
+    product: windows
+    service: registry_event
+    category: registry_event
+tags:
+    - attack.t1059
+detection:
+    selection:
+        EventType: SetValue
+        TargetObject:
+            - HKU\S-1-5-21-3140987116-517580383-2541594433-1104\Software\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\AutoDetect
+            - HKU\S-1-5-21-3140987116-517580383-2541594433-1104\Software\Microsoft\Windows\CurrentVersion\ActivityDataModel\ReaderRevisionInfo\8E9DA5C8-BB16-EB76-F64C-85A2B132E264
+            - HKU\S-1-5-21-3140987116-517580383-2541594433-1104\Software\Microsoft\Windows\CurrentVersion\Explorer\FeatureUsage\AppSwitched\{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\cmd.exe
+    condition: selection
+level: high

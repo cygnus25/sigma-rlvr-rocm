@@ -1,0 +1,22 @@
+id: 1562-herpaderp
+title: Defense Evasion - Registry Key Modification
+status: draft
+description: >
+    Detects registry key modification that may be indicative of defense evasion techniques such as process injection or obfuscation.
+tags:
+  - attack.t1562
+  - detection
+  - security
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  condition: |
+    (EventID == 12) ||
+    (EventID == 13) &&
+    (
+        (Image == "C:\\Users\\wardog\\Desktop\\ProcessHerpaderping.exe" && TargetObject =~ "(?i)\\Device\\HarddiskVolume2\\Users\\wardog\\Desktop\\wardog\\.exe") ||
+        (Image == "C:\\windows\\Explorer.EXE" && TargetObject =~ "(?i)HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Desktop\\NameSpace") ||
+        (Image == "System" && TargetObject =~ "(?i)HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-3940915590-64593676-1414006259-500\\SequenceNumber")
+    )
+  level: high

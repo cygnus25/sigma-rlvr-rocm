@@ -1,0 +1,20 @@
+title: Lateral Movement via Process Creation
+id: 0day
+status: test_only
+description: Detects potential lateral movement by identifying process creation events that spawn new processes on remote systems.
+logsource:
+    product: windows
+    service: process_creation
+    category: process_creation
+tags:
+    - attack.t1021
+detection:
+    selection:
+        CommandLine: |
+            *conhost.exe* | *wbem\\wmiprvse.exe* | *svchost.exe -Embedding*
+        NewProcessName: |
+            *conhost.exe* | *wbem\\wmiprvse.exe* | *svchost.exe*
+        Image: |
+            *conhost.exe* | *wbem\\wmiprvse.exe* | *svchost.exe*
+    condition: selection
+level: high

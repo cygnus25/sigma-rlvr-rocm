@@ -1,0 +1,19 @@
+id: 12345
+title: Visual C# Command Line Compiler Process Creation
+status: draft
+description: >
+  Detects the creation of a process that is likely associated with lateral movement tactics, specifically targeting Visual C# Command Line Compiler activity.
+tags:
+  - attack.t1021
+  - detection
+  - process_creation
+level: high
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  condition: |
+    (NewProcessName="csc.exe" OR NewProcessName="conhost.exe" OR NewProcessName="WmiPrvSE.exe") AND
+    (CommandLine="csc.exe" OR CommandLine="conhost.exe" OR CommandLine="wmiPrvSE.exe") AND
+    (Image="C:\\Windows\\Microsoft.NET\\Frame" OR Image="C:\\Windows\\System32\\cmd.exe" OR Image="C:\\Windows\\System32\\svchost.exe") AND
+    (ParentImage="C:\\Windows\\Microsoft.NET\\Frame" OR ParentImage="C:\\Windows\\System32\\cmd.exe" OR ParentImage="C:\\Windows\\System32\\svchost.exe")

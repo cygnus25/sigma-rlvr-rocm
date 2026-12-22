@@ -1,0 +1,20 @@
+title: PowerShell Execution with Encoded Command Line
+id: 0day
+status: test
+description: Detects PowerShell execution with encoded command line arguments, which is often used in execution techniques.
+logsource:
+    product: windows
+    service: process_creation
+    category: process_creation
+tags:
+    - attack.t1059
+detection:
+    selection:
+        CommandLine: |
+            *-enc *
+            |or|
+            *-ep *
+            |or|
+            *-encoded*
+    condition: selection(CommandLine)
+level: high

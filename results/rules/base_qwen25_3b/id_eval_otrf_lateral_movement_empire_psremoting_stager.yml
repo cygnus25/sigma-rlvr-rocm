@@ -1,0 +1,21 @@
+id: 1021-process_creation_lateral_movement
+title: Detect lateral movement through process creation of wsmprovhost.exe
+status: draft
+description: >
+  This rule detects potential lateral movement by identifying processes created by wsmprovhost.exe that originate from known bad actors or have suspicious command lines.
+tags:
+  - attack.t1021
+  - detection
+  - malware
+  - privilege-escalation
+  - execution
+level: high
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  condition: |
+    (NewProcessName="C:\\Windows\\System32\\wsmprovhost.exe" AND (
+      (CommandLine="\"C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -noP -sta -w 1 -enc SQBmACgAJABQAFMAVgBFAHIAUwBpAG8ATgBUAGEAQgBsAEUALgBQAFMAVgBFAFIAcwBJAG8AbgAuAE0AQQBKAG8AUgAgAC0AZwBlACAAMwApAHsAJAA0ADMARABFADIAPQBbAFIARQBGAF0ALgBBAHMAcwBFAG0AYgBsAHkALgBHAGUAVABUAFkAUABFACgAJwBTAHkAcwB0AGUAbQAuAE0AYQBuAGEAZwBlAG0AZQBuAHQALgBBAHUAdABvAG0AYQB0AGkAbwBuAC4AVQB0AGkAbABzACcAKQAuACIARwBlAHQARgBJAGUAYABMAGQAIgAoACcAYwBhAGMAaABlAGQARwByAG8AdQBwAFAAbwBsAGkAYwB5AFMAZQB0AHQAaQBuA" AND SubjectUserName IN ("pgustavo", "WORKSTATION6$"))
+      OR (CommandLine LIKE "%-Embedding%" AND ParentImage IN ("C:\\Windows\\System32\\svchost.exe", "C:\\Windows\\System32\\wsmprovhost.exe") AND TargetUserName IN ("pgustavo", "WORKSTATION6$") AND Hostname IN ("WORKSTATION6.theshire.local"))
+    ))

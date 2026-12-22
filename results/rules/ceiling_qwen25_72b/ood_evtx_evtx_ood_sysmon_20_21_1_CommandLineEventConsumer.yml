@@ -1,0 +1,18 @@
+title: WMI Persistence Deletion Attempt
+id: 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
+status: experimental
+description: Detects attempts to delete WMI persistence mechanisms, which can be indicative of cleanup activities by adversaries.
+logsource:
+  product: windows
+  service: process_creation
+tags:
+  - attack.persistence
+  - attack.t1547
+detection:
+  selection:
+    Image: 'C:\Windows\System32\wbem\WMIC.exe'
+    CommandLine|contains:
+      - '/namespace:"\\root\subscription"'
+      - 'DELETE'
+  condition: selection
+level: high

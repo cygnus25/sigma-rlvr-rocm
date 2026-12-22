@@ -1,0 +1,16 @@
+title: PowerShell Encoded Command Execution
+id: 5c1d2f5a-4b9e-11ed-9e23-0242ac120002
+status: experimental
+description: Detects PowerShell execution with encoded command line arguments.
+logsource:
+  product: windows
+  service: process_creation
+tags:
+  - attack.execution
+  - attack.t1059
+detection:
+  selection:
+    Image|endswith: '\WindowsPowerShell\v1.0\powershell.exe'
+    CommandLine|contains: '-enc'
+  condition: selection
+level: medium

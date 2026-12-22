@@ -1,0 +1,16 @@
+title: Suspicious SC Command Execution for Lateral Movement
+id: 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
+status: experimental
+description: Detects suspicious use of the 'sc' command to query or control services on remote systems, which may indicate lateral movement.
+logsource:
+  product: windows
+  service: process_creation
+tags:
+  - attack.lateral_movement
+  - attack.t1021
+detection:
+  selection:
+    Image: C:\Windows\System32\sc.exe
+    CommandLine|contains: '\\'
+  condition: selection
+level: medium

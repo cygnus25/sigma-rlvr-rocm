@@ -1,0 +1,20 @@
+title: Suspicious Process Access to Critical System Processes
+id: 123e4567-e89b-12d3-a456-426614174000
+status: experimental
+description: Detects suspicious process access attempts to critical system processes such as lsass.exe, csrss.exe, and wininit.exe, which may indicate credential access techniques.
+logsource:
+  product: windows
+  service: process_access
+tags:
+  - attack.credential_access
+  - attack.t1003
+detection:
+  selection:
+    SourceImage|endswith: '.msg.exe'
+    TargetImage|endswith:
+      - '\lsass.exe'
+      - '\csrss.exe'
+      - '\wininit.exe'
+    GrantedAccess: 0x001f1fff
+  condition: selection
+level: high

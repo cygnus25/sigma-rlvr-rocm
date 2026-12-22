@@ -1,0 +1,16 @@
+title: Suspicious MSBuild Process Creation
+id: 1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6
+status: experimental
+description: Detects suspicious process creation involving MSBuild that may indicate lateral movement.
+logsource:
+  product: windows
+  service: process_creation
+tags:
+  - attack.lateral_movement
+  - attack.t1021
+detection:
+  selection:
+    ParentImage: 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\MSBuild.exe'
+    CommandLine|contains: 'csc.exe'
+  condition: selection
+level: high

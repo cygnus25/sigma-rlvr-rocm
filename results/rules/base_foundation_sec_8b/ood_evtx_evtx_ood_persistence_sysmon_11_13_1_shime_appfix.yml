@@ -1,0 +1,18 @@
+title: Persistence via Unusual Service Host Executions
+id: 0c1b8a4f-5f3d-4e8a-8d6a-3f4b9b5c6d7e
+status: experimental
+description: Detects potential persistence via unusual service host executions.
+logsource:
+  product: windows
+  service: process_creation
+tags:
+  - attack.persistence
+  - attack.t1547
+detection:
+  selection:
+    Image|endswith: '\svchost.exe'
+    CommandLine|contains: '-k'
+    ParentImage: '\services.exe'
+    User: 'NT AUTHORITY\SYSTEM'
+  condition: selection
+level: high

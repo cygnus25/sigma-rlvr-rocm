@@ -1,0 +1,22 @@
+title: Suspicious Registry Modification Indicative of Defense Evasion
+id: 9a7b8c9d-e0f1-42d3-94e5-f6a7b8c9d0e1
+status: experimental
+description: Detects suspicious registry modifications that may indicate defense evasion techniques, such as deleting or creating keys in sensitive locations.
+logsource:
+  product: windows
+  service: sysmon
+  category: registry_event
+tags:
+  - attack.defense_evasion
+  - attack.t1562
+detection:
+  selection:
+    TargetObject:
+      - 'HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Component Based Servicing\\*'
+      - 'HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\VolatileNotifications\\*'
+      - 'HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\*'
+    Image:
+      - 'C:\\windows\\servicing\\TrustedInstaller.exe'
+      - 'C:\\windows\\system32\\svchost.exe'
+  condition: selection
+level: medium

@@ -1,0 +1,18 @@
+id: 1021-lateral-movement
+title: Lateral Movement - Registry Key Creation or Modification
+status: draft
+description: >
+    Detects lateral movement through registry key creation or modification.
+tags:
+  - attack.t1021
+  - detection
+  - security
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  condition: |
+    (EventID = 12 AND Image CONTAINS "lsass.exe" AND TargetObject STARTS_WITH "HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\") OR
+    (EventID = 13 AND Image CONTAINS "Explorer.EXE" AND TargetObject STARTS_WITH "HKU\\S-1-5-21-2019960434-1190728558-3003945901-1104\\Control Panel\\Desktop\\TranscodedImageCount\\") OR
+    (EventID = 13 AND Image CONTAINS "lsass.exe" AND TargetObject STARTS_WITH "HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\")
+level: high

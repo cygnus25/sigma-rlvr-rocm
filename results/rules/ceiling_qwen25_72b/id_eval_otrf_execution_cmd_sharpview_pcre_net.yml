@@ -1,0 +1,20 @@
+title: Suspicious Registry Modification Indicative of Execution
+id: 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
+status: experimental
+description: Detects suspicious registry modifications that may indicate execution of malicious code, such as setting values in user-specific paths.
+logsource:
+  product: windows
+  service: sysmon
+  category: registry_event
+tags:
+  - attack.execution
+  - attack.t1059
+detection:
+  selection:
+    EventType: SetValue
+    TargetObject|endswith:
+      - '\Software\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\AutoDetect'
+      - '\Software\Microsoft\Windows\CurrentVersion\ActivityDataModel\ReaderRevisionInfo\'
+      - '\Software\Microsoft\Windows\CurrentVersion\Explorer\FeatureUsage\AppSwitched\'
+  condition: selection
+level: medium

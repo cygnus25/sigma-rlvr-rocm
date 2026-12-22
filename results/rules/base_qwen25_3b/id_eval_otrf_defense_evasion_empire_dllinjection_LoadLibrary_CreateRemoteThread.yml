@@ -1,0 +1,20 @@
+id: 1562-01
+title: Defense Evasion - Registry Key Manipulation
+status: draft
+description: >
+    Detects potential defense evasion techniques by manipulating registry keys.
+tags:
+  - attack.t1562
+  - detection
+  - security
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  condition: |
+    (EventID = 12 AND TargetObject STARTS_WITH "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Component Based Servicing\\TiRunning")
+    OR
+    (EventID = 12 AND TargetObject STARTS_WITH "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\VolatileNotifications\\41C64E6DA2802855")
+    OR
+    (EventID = 12 AND TargetObject STARTS_WITH "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\History")
+  level: high

@@ -1,0 +1,18 @@
+title: Suspicious Process Access to LSASS, CSRSS, or WININIT
+id: 0day
+status: test
+description: Detects processes accessing critical system executables such as lsass.exe, csrss.exe, or wininit.exe with full control access.
+logsource:
+    product: windows
+    service: process_access
+    category: process_creation
+tags:
+    - attack.t1003
+detection:
+    selection:
+        TargetImage:
+            - "C:\\Windows\\system32\\lsass.exe"
+            - "C:\\Windows\\system32\\csrss.exe"
+            - "C:\\Windows\\system32\\wininit.exe"
+    condition: selection.TargetImage and GrantedAccess == "0x001f1fff"
+level: high

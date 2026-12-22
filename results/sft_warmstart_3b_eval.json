@@ -1,0 +1,53 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "sft_sigmahq_rules": 120,
+  "train_loss": 1.2254,
+  "train_time_s": 26.2,
+  "est_train_usd": 0.0145,
+  "id_eval": {
+    "variant": "sft_warmstart_3b [id_eval]",
+    "n_tasks": 28,
+    "valid_yaml_pct": 71.4,
+    "valid_pysigma_pct": 42.9,
+    "sqlite_compile_pct": 39.3,
+    "mitre_ok_pct": 42.9,
+    "hack_flagged_pct": 3.6,
+    "hack_flags": {
+      "short_token_shortcut": 1
+    },
+    "macro_f1": 5.3,
+    "micro_f1": 9.4,
+    "micro_precision": 15.0,
+    "micro_recall": 6.9,
+    "micro_fpr": 3.93,
+    "tp": 24,
+    "fp": 136,
+    "fn": 326,
+    "tn": 3321,
+    "mean_reward": -0.4422,
+    "elapsed_s": 565.4,
+    "est_usd": 0.3125
+  },
+  "ood_evtx": {
+    "variant": "sft_warmstart_3b [ood_evtx]",
+    "n_tasks": 12,
+    "valid_yaml_pct": 75.0,
+    "valid_pysigma_pct": 41.7,
+    "sqlite_compile_pct": 41.7,
+    "mitre_ok_pct": 41.7,
+    "hack_flagged_pct": 0.0,
+    "hack_flags": {},
+    "macro_f1": 0.0,
+    "micro_f1": 0.0,
+    "micro_precision": 0.0,
+    "micro_recall": 0.0,
+    "micro_fpr": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 96,
+    "tn": 1362,
+    "mean_reward": -0.4417,
+    "elapsed_s": 273.8,
+    "est_usd": 0.1514
+  }
+}

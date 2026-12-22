@@ -1,0 +1,18 @@
+title: Suspicious Rundll32 Execution
+id: 0c1b3f9a-5d6e-4e8a-8f9b-1234567890ab
+status: experimental
+description: Detects suspicious rundll32.exe execution patterns indicative of defense evasion.
+logsource:
+  product: windows
+  service: process_creation
+tags:
+  - attack.defense_evasion
+  - attack.t1562
+detection:
+  selection:
+    Image: C:\Windows\System32\rundll32.exe
+    CommandLine: '*shell32.dll,SHCreateLocalServerRunDll* -Embedding'
+  filter:
+    IntegrityLevel: 'High'
+  condition: selection and not filter
+level: medium

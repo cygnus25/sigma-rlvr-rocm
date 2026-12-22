@@ -1,0 +1,17 @@
+title: Suspicious Process Access to LSASS with High Privileges
+id: 12345678-1234-1234-1234-1234567890ab
+status: experimental
+description: Detects suspicious process access to LSASS with high privileges, which may indicate credential dumping attempts.
+logsource:
+  product: windows
+  service: process_access
+tags:
+  - attack.credential_access
+  - attack.t1003
+detection:
+  selection:
+    SourceImage: 'C:\Windows\system32\rundll32.exe'
+    TargetImage: 'C:\Windows\system32\lsass.exe'
+    GrantedAccess: '0x001fffff'
+  condition: selection
+level: high

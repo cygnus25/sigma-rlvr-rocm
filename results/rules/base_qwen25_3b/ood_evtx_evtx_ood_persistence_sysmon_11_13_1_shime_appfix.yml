@@ -1,0 +1,18 @@
+id: "windows-system-service-persistence"
+title: "Persistence via System Service"
+description: "Detects process creation of known system services that may be used for persistence."
+status: "active"
+version: "1.0"
+author: "SeniorSOCDetectionEngineer"
+tags:
+  - attack.t1547
+  - detect
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  condition: |
+    (Image == "C:\\Windows\\System32\\svchost.exe" && ParentImage == "C:\\Windows\\system32\\services.exe") ||
+    (Image == "C:\\Windows\\System32\\wsqmcons.exe" && ParentImage == "C:\\Windows\\system32\\services.exe") ||
+    (Image == "C:\\Windows\\System32\\UI0Detect.exe" && ParentImage == "C:\\Windows\\system32\\UI0Detect.exe")
+  level: high

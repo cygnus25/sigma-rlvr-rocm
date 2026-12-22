@@ -1,0 +1,19 @@
+title: Suspicious Process Access to System Process
+id: 0c6e5b2a-5f6d-4e8a-8d1a-3b3f5a4b5c6e
+status: experimental
+description: Detects suspicious process access to system processes which may indicate discovery activity.
+logsource:
+  product: windows
+  service: process_access
+tags:
+  - attack.discovery
+  - attack.t1087
+detection:
+  selection:
+    TargetImage: 
+      - '*\System32\svchost.exe'
+      - '*\System32\csrss.exe'
+  filter:
+    GrantedAccess: '0x00001410'  # Filter out normal access
+  condition: selection and not filter
+level: medium

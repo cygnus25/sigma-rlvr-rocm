@@ -1,0 +1,17 @@
+title: Suspicious PowerShell Execution via Wsmprovhost
+id: 0c1b2d5e-1234-5678-9abc-def012345678
+status: experimental
+description: Detects lateral movement via PowerShell execution from wsmprovhost.exe
+logsource:
+  product: windows
+  service: process_creation
+tags:
+  - attack.lateral_movement
+  - attack.t1021
+detection:
+  selection:
+    Image|endswith: '\wsmprovhost.exe'
+    CommandLine|contains: 'powershell.exe'
+    ParentImage|endswith: '\wsmprovhost.exe'
+  condition: selection
+level: medium

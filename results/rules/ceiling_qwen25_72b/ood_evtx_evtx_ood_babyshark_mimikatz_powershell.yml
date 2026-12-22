@@ -1,0 +1,20 @@
+title: Suspicious DLL Loading by PowerShell for Credential Access
+id: 1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p
+status: experimental
+description: Detects suspicious DLL loading by PowerShell that may indicate credential access techniques.
+logsource:
+  product: windows
+  service: sysmon
+  category: image_load
+tags:
+  - attack.credential_access
+  - attack.t1003
+detection:
+  selection:
+    Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+    ImageLoaded|endswith:
+      - '\hid.dll'
+      - '\cryptdll.dll'
+      - '\WinSCard.dll'
+  condition: selection
+level: medium

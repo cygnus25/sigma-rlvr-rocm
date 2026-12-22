@@ -1,0 +1,18 @@
+id: 1547_delete_event_filter
+title: Delete Event Filter Persistence Technique
+description: >
+    This rule detects attempts to delete event filters which is a common persistence technique.
+status: draft
+version: '1'
+tags:
+  - attack.t1547
+  - detection.risk.high
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  condition: |
+    (Image == "C:\\Windows\\System32\\wbem\\WMIC.exe" && CommandLine == "C:\\Windows\\System32\\wbem\\WMIC.exe" /namespace:\"\\root\\subscription\" PATH __EventFilter WHERE Name=\"BotFilter82\" DELETE") ||
+    (Image == "C:\\Windows\\System32\\cmd.exe" && CommandLine == "c:\\Windows\\System32\\cmd.exe") ||
+    (Image == "C:\\Windows\\System32\\wbem\\WMIC.exe" && CommandLine == "C:\\Windows\\System32\\wbem\\WMIC.exe" /namespace:\"\\root\\subscription\" PATH CommandLineEventConsumer WHERE Name=\"BotConsumer23\" DELETE")
+level: high

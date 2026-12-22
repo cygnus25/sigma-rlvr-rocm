@@ -1,0 +1,20 @@
+title: Registry Key Modification by Unusual Process
+id: 0c1a9b2f-5f3d-4e8a-8d6b-1234567890ab
+status: experimental
+description: Detects registry key modifications by processes not typically associated with such actions.
+logsource:
+  product: windows
+  service: registry_event
+tags:
+  - attack.execution
+  - attack.t1059
+detection:
+  selection:
+    EventType: SetValue
+    TargetObject|contains: Software\Microsoft\Windows\CurrentVersion\*
+  filter:
+    Image|not:
+      - 'C:\\Windows\\System32\\*'  # Exclude common system processes
+      - 'C:\\Program Files\\*'       # Exclude common installed software
+  condition: selection and not filter
+level: medium

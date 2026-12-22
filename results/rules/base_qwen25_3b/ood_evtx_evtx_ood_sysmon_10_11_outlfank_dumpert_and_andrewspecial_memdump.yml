@@ -1,0 +1,29 @@
+id: "1003-credential-access-rundll32-to-lsass"
+title: "Credential Access via rundll32.exe to lsass.exe"
+description: "Detects credential access via rundll32.exe to lsass.exe, indicative of attack technique t1003."
+status: "active"
+version: "1.0"
+author: "SOC-Emergency"
+logsource:
+  product: "windows"
+  category: "process_access"
+  service: "sysmon"
+tags:
+  - tag_attack_t1003
+detection:
+  condition: >
+    (
+      EventID = 10
+      AND SourceImage = "C:\\Windows\\system32\\rundll32.exe"
+      AND TargetImage = "C:\\Windows\\system32\\lsass.exe"
+      AND GrantedAccess = 0x001fffff
+      AND (
+        ScriptBlockText != ""
+        OR Image = "C:\\Users\\administrator\\Desktop\\x64\\Outflank-Dumpert-DLL.dll"
+        OR Image = "C:\\Windows\\SYSTEM32\\ntdll.dll"
+        OR Image = "C:\\Windows\\SYSTEM32\\KERNEL32.DLL"
+        OR Image = "C:\\Windows\\SYSTEM32\\ctiuser.dll"
+        OR Image = "C:\\Windows\\SYSTEM32\\dbghelp.dll"
+      )
+    )
+level: "high"

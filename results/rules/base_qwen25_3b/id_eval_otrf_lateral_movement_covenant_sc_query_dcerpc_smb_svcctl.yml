@@ -1,0 +1,18 @@
+id: 12345
+title: User pgustavo executing potentially malicious command using system processes
+status: draft
+description: >
+  Detection of user pgustavo executing potentially malicious commands using system processes such as 'sc.exe' and 'conhost.exe'.
+tags:
+  - attack.t1021
+  - detection
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  condition: |
+    (NewProcessName="sc.exe" OR NewProcessName="conhost.exe") AND
+    (CommandLine="\\MORDORDC.theshire.local query IKEEXT" OR CommandLine="-ForceV1") AND
+    (ParentProcessName="cmd.exe" OR ParentProcessName="GruntHTTP.exe") AND
+    (Image="C:\\Windows\\System32\\sc.exe" OR Image="C:\\Windows\\System32\\conhost.exe")
+  level: high

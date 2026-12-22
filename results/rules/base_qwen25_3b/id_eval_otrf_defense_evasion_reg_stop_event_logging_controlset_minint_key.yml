@@ -1,0 +1,32 @@
+id: 1562-01
+title: Registry manipulation for defense evasion
+status: draft
+description: >
+  Detects registry manipulation activities that may be indicative of defense evasion tactics.
+  This rule is designed to capture events where a user creates or modifies keys in the registry,
+  which could be an attempt to hide malicious activity or evade detection.
+  It specifically targets events related to creating or setting values in the registry.
+  The rule is crafted to minimize false positives by focusing on events from the same event category.
+  It uses the `TargetObject` field to identify registry keys and the `Image` field to ensure the action is performed by legitimate processes.
+  This rule is relevant to the `attack.t1562` MITRE tactic.
+  It is applicable to the `windows.registry_event` logsource.
+tags:
+  - attack.t1562
+  - detect
+  - prevention
+detection:
+  condition: |
+    (EventID == 12 AND (
+      (TargetObject STARTS_WITH "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\") AND
+      (Image IN ("C:\\Windows\\SystemApps\\Microsoft.Windows.AppRep.ChxApp_cw5n1h2txyewy\\CHXSmartScreen.exe", "C:\\Windows\\Explorer.EXE")) AND
+      (ActionType == "CreateKey" OR ActionType == "SetValue")
+    )) OR
+    (EventID == 13 AND (
+      (TargetObject STARTS_WITH "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\") AND
+      (Image IN ("C:\\Windows\\Explorer.EXE")) AND
+      (ActionType == "SetValue")
+    ))
+level: high
+logsource:
+  product: windows
+  category: registry_event

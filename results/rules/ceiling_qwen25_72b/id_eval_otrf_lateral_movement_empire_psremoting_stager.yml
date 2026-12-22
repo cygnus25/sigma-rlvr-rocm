@@ -1,0 +1,16 @@
+title: Suspicious wsmprovhost.exe Process Creation
+id: 123e4567-e89b-12d3-a456-426614174000
+status: experimental
+description: Detects suspicious creation of wsmprovhost.exe processes that may indicate lateral movement.
+logsource:
+  product: windows
+  service: process_creation
+tags:
+  - attack.lateral_movement
+  - attack.t1021
+detection:
+  selection:
+    Image: 'C:\Windows\System32\wsmprovhost.exe'
+    CommandLine|contains: '-Embedding'
+  condition: selection
+level: medium

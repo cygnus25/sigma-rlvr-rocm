@@ -1,0 +1,16 @@
+title: Suspicious Network Connection to Common Discovery Ports
+id: 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
+status: experimental
+description: Detects network connections to common ports used for discovery, such as LDAP (389) and SMB (445), which may indicate reconnaissance activities.
+logsource:
+  product: windows
+  service: sysmon
+  category: network_connection
+tags:
+  - attack.discovery
+  - attack.t1087
+detection:
+  selection:
+    DestinationPort: [389, 445]
+  condition: selection
+level: medium

@@ -1,0 +1,17 @@
+title: Registry key creation for lateral movement
+id: 0day
+status: test
+description: Detects potential lateral movement by identifying registry key creations that may indicate an attacker moving laterally within the network.
+logsource:
+    category: registry_event
+    product: windows
+detection:
+    selection:
+        EventType: CreateKey
+        Image:
+            - C:\Windows\ADFS\Microsoft.IdentityServer.ServiceHost.exe
+            - C:\Windows\WID\Binn\sqlservr.exe
+    condition: selection
+tags:
+    - attack.t1021
+level: high

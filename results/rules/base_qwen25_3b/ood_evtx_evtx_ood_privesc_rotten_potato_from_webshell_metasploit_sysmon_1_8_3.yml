@@ -1,0 +1,21 @@
+id: 1548-privilege-escalation
+title: Privilege Escalation - TCP Connection to High Port
+status: draft
+description: >
+    Detects privilege escalation attempts by monitoring for notepad.exe connections to high ports.
+tags:
+  - attack.t1548
+  - detection
+  - privilege-escalation
+level: high
+logsource:
+  product: windows
+  category: network_connection
+detection:
+  condition: |
+    (Image="C:\\Windows\\System32\\notepad.exe" AND
+     (Protocol="tcp" AND
+      (DestinationPort>1024 AND
+       (SourceIp="127.0.0.1" OR SourceIp="10.0.2.13") AND
+       (DestinationIp="127.0.0.1" OR DestinationIp="10.0.2.18") AND
+       (GrantedAccess="DELETE_CHILD"))))

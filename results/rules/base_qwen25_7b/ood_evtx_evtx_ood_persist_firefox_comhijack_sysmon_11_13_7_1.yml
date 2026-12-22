@@ -1,0 +1,19 @@
+title: Detect Persistence via Scheduled Task Creation
+id: 0day
+status: experimental
+description: Detects the creation of scheduled tasks that may be used for persistence.
+logsource:
+    product: windows
+    service: process_creation
+    category: process_creation
+tags:
+    - attack.t1547
+detection:
+    selection:
+        CommandLine: |
+            "schtasks" or "schtask"
+            or "CreateTask" or "New-ScheduledTask"
+            or "New-ScheduledTaskTrigger"
+            or "Register-ScheduledTask"
+    condition: selection(CommandLine)
+level: high

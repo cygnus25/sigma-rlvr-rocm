@@ -1,0 +1,20 @@
+id: 1547
+title: Detect Persistence via Registry Key Creation
+status: draft
+description: >
+    This rule detects potential persistence mechanisms by identifying registry key creation events that may be used to establish a backdoor or autorun functionality.
+tags:
+- attack.t1547
+- detection
+- security
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  condition: |
+    (EventID: 12 AND Image CONTAINS "netsh.exe" OR Image CONTAINS "w3wp.exe") AND (
+        TargetObject CONTAINS "HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters" OR
+        TargetObject CONTAINS "HKLM\\SOFTWARE\\Policies\\Microsoft\\PeerDist" OR
+        TargetObject CONTAINS "HKU\\.DEFAULT\\System\\CurrentControlSet\\Control\\NetTrace"
+    )
+level: high

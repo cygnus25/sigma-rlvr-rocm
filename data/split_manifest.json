@@ -1,0 +1,83 @@
+{
+  "seed": 42,
+  "train_tasks": 42,
+  "eval_tasks": 28,
+  "ood_evtx_tasks": 12,
+  "benign_train_events": 1418,
+  "benign_eval_events": 1471,
+  "train_tactics": {
+    "credential_access": 11,
+    "defense_evasion": 11,
+    "discovery": 4,
+    "execution": 1,
+    "lateral_movement": 11,
+    "persistence": 4
+  },
+  "eval_tactics": {
+    "credential_access": 7,
+    "defense_evasion": 7,
+    "discovery": 3,
+    "execution": 2,
+    "lateral_movement": 6,
+    "persistence": 3
+  },
+  "train_categories": {
+    "registry_event": 19,
+    "process_creation": 23
+  },
+  "eval_categories": {
+    "registry_event": 16,
+    "process_creation": 11,
+    "ps_script": 1
+  },
+  "zip_overlap": 0,
+  "benign": {
+    "split_mode": "os_host_disjoint (win10_client -> win2022_ad+srv)",
+    "train_files": [
+      "win10_client/Logs_Client/Microsoft-Windows-Sysmon%4Operational.evtx",
+      "win10_client/Logs_Client/Microsoft-Windows-Security-Mitigations%4KernelMode.evtx",
+      "win10_client/Logs_Client/Microsoft-Windows-Security-SPP-UX-Notifications%4ActionCenter.evtx",
+      "win10_client/Logs_Client/Microsoft-Windows-Windows Firewall With Advanced Security%4Firewall.evtx",
+      "win10_client/Logs_Client/Security.evtx",
+      "win10_client/Logs_Client/Microsoft-Windows-PowerShell%4Operational.evtx",
+      "win10_client/Logs_Client/Windows PowerShell.evtx"
+    ],
+    "eval_files": [
+      "win2022_ad/Win2022-AD/Microsoft-Windows-Sysmon%4Operational.evtx",
+      "win2022_ad/Win2022-AD/Microsoft-Windows-Security-Audit-Configuration-Client%4Operational.evtx",
+      "win2022_ad/Win2022-AD/Microsoft-Windows-Security-Mitigations%4KernelMode.evtx",
+      "win2022_ad/Win2022-AD/Microsoft-Windows-Security-SPP-UX-Notifications%4ActionCenter.evtx",
+      "win2022_ad/Win2022-AD/Microsoft-Windows-SMBServer%4Security.evtx",
+      "win2022_ad/Win2022-AD/Microsoft-Windows-Windows Firewall With Advanced Security%4Firewall.evtx",
+      "win2022_srv/win2022-evtx/Microsoft-Windows-Sysmon%4Operational.evtx",
+      "win2022_srv/win2022-evtx/Microsoft-Windows-Security-Mitigations%4KernelMode.evtx",
+      "win2022_srv/win2022-evtx/Microsoft-Windows-Security-SPP-UX-Notifications%4ActionCenter.evtx",
+      "win2022_srv/win2022-evtx/Microsoft-Windows-Windows Firewall With Advanced Security%4Firewall.evtx"
+    ],
+    "train_categories": {
+      "file_event": 160,
+      "security": 160,
+      "sysmon_other": 160,
+      "registry_event": 160,
+      "network_connection": 97,
+      "process_access": 160,
+      "dns_query": 79,
+      "image_load": 160,
+      "ps_script": 160,
+      "process_creation": 119,
+      "create_remote_thread": 3
+    },
+    "eval_categories": {
+      "registry_event": 240,
+      "security": 240,
+      "process_access": 240,
+      "image_load": 240,
+      "file_event": 240,
+      "sysmon_other": 184,
+      "process_creation": 67,
+      "network_connection": 12,
+      "dns_query": 7,
+      "create_remote_thread": 1
+    }
+  }
+}

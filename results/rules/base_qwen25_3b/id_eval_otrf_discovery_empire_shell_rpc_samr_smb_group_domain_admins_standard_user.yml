@@ -1,0 +1,18 @@
+id: 12345
+title: Detect registry key discovery via Sysmon Event ID 12
+description: >
+    This rule detects potential registry key discovery activities by monitoring for changes in the registry keys related to Office installation.
+status: draft
+logsource:
+  product: windows
+  category: registry_event
+tags:
+  - attack.t1087
+detection:
+  condition: |
+    (EventID: 12 AND (
+        (TargetObject: HKU\.DEFAULT\Software\Microsoft\Office AND Image: C:\Program Files\Common Files\Microsoft Shared\ClickToRun\OfficeClickToRun.exe) OR
+        (TargetObject: HKU\.DEFAULT\Software\Microsoft\Office\16.0 AND Image: C:\Program Files\Common Files\Microsoft Shared\ClickToRun\OfficeClickToRun.exe) OR
+        (TargetObject: HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\Connections AND Image: C:\windows\System32\svchost.exe)
+    ))
+level: high

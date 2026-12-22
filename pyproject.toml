@@ -1,0 +1,26 @@
+[project]
+name = "sigma-rlvr-rocm"
+version = "0.1.0"
+description = "Verifiable-reward GRPO/RLVR post-training for Sigma detection rules on real Windows telemetry (AMD MI300X / ROCm 10.2)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pysigma>=0.11",
+    "pysigma-backend-sqlite>=1.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+evtx = ["python-evtx>=0.7"]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

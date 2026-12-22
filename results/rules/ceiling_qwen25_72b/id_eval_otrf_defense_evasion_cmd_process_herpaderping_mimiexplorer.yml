@@ -1,0 +1,20 @@
+title: Registry Modification Indicative of Defense Evasion
+id: 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
+status: experimental
+description: Detects registry modifications that may indicate defense evasion techniques, such as modifying user settings or creating suspicious keys.
+logsource:
+  product: windows
+  service: sysmon
+  category: registry_event
+tags:
+  - attack.defense_evasion
+  - attack.t1562
+detection:
+  selection1:
+    EventType: SetValue
+    TargetObject|endswith: \UserSettings\
+  selection2:
+    EventType: CreateKey
+    TargetObject|contains: \Explorer\Desktop\NameSpace
+  condition: selection1 or selection2
+level: medium

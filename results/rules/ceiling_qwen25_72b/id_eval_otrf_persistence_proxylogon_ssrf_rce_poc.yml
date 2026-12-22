@@ -1,0 +1,27 @@
+title: Suspicious Registry Key Creation for Persistence
+id: 9a8b4c6d-1e2f-4356-7b8c-9d0e1f2a3b4c
+status: experimental
+description: Detects the creation of suspicious registry keys that may be used for persistence mechanisms.
+logsource:
+  product: windows
+  service: registry_event
+tags:
+  - attack.persistence
+  - attack.t1547
+detection:
+  selection:
+    EventType: CreateKey
+    TargetObject|endswith:
+      - '\Run'
+      - '\RunOnce'
+      - '\Winlogon'
+      - '\Image File Execution Options'
+      - '\Policies\Microsoft\Windows NT\CurrentVersion\Windows'
+      - '\Policies\Microsoft\Windows NT\CurrentVersion\Run'
+      - '\Policies\Microsoft\Windows NT\CurrentVersion\RunOnce'
+      - '\Policies\Microsoft\Windows NT\CurrentVersion\RunServices'
+      - '\Policies\Microsoft\Windows NT\CurrentVersion\RunServicesOnce'
+      - '\Policies\Microsoft\Windows NT\CurrentVersion\Winlogon'
+      - '\Policies\Microsoft\Windows NT\CurrentVersion\Image File Execution Options'
+  condition: selection
+level: medium

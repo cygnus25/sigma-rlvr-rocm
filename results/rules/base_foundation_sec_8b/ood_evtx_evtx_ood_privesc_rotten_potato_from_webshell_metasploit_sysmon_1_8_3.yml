@@ -1,0 +1,16 @@
+title: Suspicious Network Connection by Unusual User
+id: 0c1b2d5a-1234-5678-9abc-0e1234567890
+status: experimental
+description: Detects network connections made by unusual users, potentially indicating privilege escalation.
+logsource:
+  product: windows
+  service: network_connection
+tags:
+  - attack.t1548
+detection:
+  selection:
+    User: (IIS APPPOOL\DefaultAppPool|NT AUTHORITY\SYSTEM)
+    Image: C:\Windows\System32\notepad.exe
+    DestinationPort: (135|49167|888)
+  condition: selection
+level: medium

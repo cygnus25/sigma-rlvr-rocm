@@ -1,0 +1,18 @@
+title: Suspicious DllHost Execution
+id: 0c6e5b2a-5f6d-4e2a-8d1a-3f4b5c6d7e8f
+status: experimental
+description: Detects suspicious DllHost execution which could be used for defense evasion.
+logsource:
+  product: windows
+  service: process_creation
+tags:
+  - attack.defense_evasion
+  - attack.t1562
+detection:
+  selection:
+    Image: C:\Windows\System32\dllhost.exe
+    CommandLine: '* /Processid:*'
+  filter:
+    ParentImage: C:\Windows\System32\svchost.exe
+  condition: selection and not filter
+level: medium

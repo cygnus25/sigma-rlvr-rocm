@@ -1,0 +1,22 @@
+title: Unusual DLL Hosting and Service Execution
+id: 1a2b3c4d-5e6f-7g8h-9i0j-kl1m2n3o4p5q
+status: experimental
+description: Detects unusual execution of dllhost.exe and other service-related processes that may indicate defense evasion techniques.
+logsource:
+  product: windows
+  service: process_creation
+tags:
+  - attack.defense_evasion
+  - attack.t1562
+detection:
+  selection1:
+    Image: C:\Windows\System32\dllhost.exe
+    CommandLine|contains: '/Processid:'
+  selection2:
+    Image: C:\Windows\System32\MusNotificationUx.exe
+    CommandLine|contains: 'ClearActiveNotifications'
+  selection3:
+    Image: C:\Windows\System32\svchost.exe
+    CommandLine|contains: '-k netsvcs -p -s wisvc'
+  condition: 1 of selection*
+level: medium

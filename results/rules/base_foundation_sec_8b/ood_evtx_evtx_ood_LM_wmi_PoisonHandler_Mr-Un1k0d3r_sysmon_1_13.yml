@@ -1,0 +1,17 @@
+title: Lateral Movement via Windows Explorer
+id: 0c6e5b2a-5f6d-4e8a-8d1a-3f4b9b5c6d7e
+status: experimental
+description: Detects lateral movement using Windows Explorer for command execution
+logsource:
+  product: windows
+  service: process_creation
+tags:
+  - attack.lateral_movement
+  - attack.t1021
+detection:
+  selection:
+    Image: C:\Windows\explorer.exe
+    CommandLine: '* ms-browser://*'
+    ParentImage: C:\Windows\System32\wbem\WmiPrvSE.exe
+  condition: selection
+level: medium

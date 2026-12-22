@@ -1,0 +1,15 @@
+id: 1562-001
+title: User creates process with suspicious command line arguments
+description: Detects user creating processes with suspicious command lines that may indicate defense evasion tactics.
+status: draft
+logsource:
+  product: windows
+  category: process_creation
+tags:
+  - attack.t1562
+detection:
+  condition: |
+    (NewProcessName | CommandLine) =~ "(reg|consent|conhost)\s+ADD\s+HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\EventLog" OR
+    (NewProcessName | CommandLine) =~ "consent.exe\s+\d+\s+\d+\s+\d{16}" OR
+    (NewProcessName | CommandLine) =~ "conhost.exe\s+-ForceV1"
+  level: high

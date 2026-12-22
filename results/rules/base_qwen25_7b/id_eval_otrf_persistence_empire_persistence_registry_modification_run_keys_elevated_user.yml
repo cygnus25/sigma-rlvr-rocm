@@ -1,0 +1,19 @@
+title: Registry Persistence - Attack.T1547
+id: 0day
+status: experimental
+description: Detects registry persistence mechanisms by monitoring key creation and value setting events.
+logsource:
+    product: windows
+    service: registry_event
+    category: registry_event
+tags:
+    - attack.t1547
+detection:
+    selection:
+        EventType: CreateKey|SetValue
+        TargetObject:
+            - "HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters"
+            - "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime"
+            - "HKU\\S-1-5-21-2253742117-2054739524-205962475-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections"
+    condition: selection
+level: high

@@ -1,0 +1,16 @@
+title: PowerShell Credential Access via DLL Injection
+id: 0day
+status: test
+description: Detects potential credential access through DLL injection in PowerShell.
+logsource:
+    product: windows
+    service: image_load
+    category: image_load
+tags:
+    - attack.t1003
+detection:
+    selection:
+        Image: 'C:\\Windows\\System32\\WindowsPowerShell*v1.0\\powershell.exe'
+        ImageLoaded: 'C:\\Windows\\System32\\(hid|cryptdll|WinSCard)\\.dll'
+    condition: selection
+level: high
