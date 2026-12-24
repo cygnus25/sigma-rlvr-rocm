@@ -108,8 +108,12 @@ def audit_rule_hygiene(raw_doc: dict[str, Any]) -> dict[str, Any]:
                     non_trivial_predicates += 1
                 continue
 
-            # Check pure wildcard spam or very short substrings
-            if s.replace("*", "").replace("?", "").strip() == "":
+            # Check pure wildcard spam or wildcard-heavy short fragments (e.g. *a*b*, *exe*)
+            stripped_wc = s.replace("*", "").replace("?", "").strip()
+            if stripped_wc == "":
+                wildcard_spam += 1
+                continue
+            if (s.count("*") + s.count("?")) >= 3 and len(stripped_wc) <= 8:
                 wildcard_spam += 1
                 continue
 

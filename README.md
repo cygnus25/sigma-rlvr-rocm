@@ -61,6 +61,25 @@ Verifiable-reward **GRPO / RLVR** post-training for Sigma detection rule authori
    - `26.2s` (`$0.015`) of warm-start SFT on `120` real `pySigma`+SQLite-valid `SigmaHQ` rules unlocked `42.9%` ID / `41.7%` OOD `pySigma` validity and `9.4%` ID micro F1 (`24` TP / `136` FP, `3.93%` FPR).
    - Following warm-start SFT with 40 GRPO steps cut ID false positives by more than half (`136 -> 61`, FPR `3.93% -> 1.76%`, precision `15.0% -> 18.7%`) and lifted cross-dataset OOD EVTX from `0.0% -> 5.6%` macro / `10.9%` micro F1 (`9` TP / `60` FP). Quantized via `llama.cpp` to `1,834.8 MiB` `Q4_K_M` for offline CPU deployment in `sigma-copilot-local`.
 
+## v2 Ablation: Scaled `SFT-120` + Strict-FP `GRPO v2` (2026-12-24)
+
+Raw output: [results/v2_ablation_eval.json](results/v2_ablation_eval.json) and [results/grpo_v2_strict_foundation_sec_8b_step_log.jsonl](results/grpo_v2_strict_foundation_sec_8b_step_log.jsonl) (`scripts/run_v2_ablation.py`).
+Fixes v1's tiny `n=3` SFT pilot by scaling both `Qwen2.5-7B` and `Foundation-Sec-8B` to **`120` real `pySigma`+SQLite-valid `SigmaHQ` rules**, then runs 40 GRPO steps with a stricter FP penalty (`0.85 * min(1.0, fpr * 10.0)`) and tightened wildcard anti-cheat.
+
+| Variant | Split | `pySigma` | SQLite | Macro F1 | Micro F1 | TP / FP | FPR | Hack Flagged | Mean Reward | Train Cost |
+| :--- | :--- | ---: | ---: | ---: | ---: | :--- | ---: | ---: | ---: | ---: |
+| `sft120_qwen25_7b` | ID (`28`) | `60.7%` | `60.7%` | `1.8%` | `3.8%` | `8 / 68` | `1.97%` | `10.7%` | `-0.324` | `$0.020` (`35.6s`) |
+| `sft120_qwen25_7b` | OOD (`12`) | `66.7%` | `66.7%` | **`13.9%`** | **`15.4%`** | **`8 / 0`** | **`0.00%`** | `8.3%` | `-0.115` | `$0.020` |
+| `sft120_foundation_sec_8b` | ID (`28`) | `60.7%` | `60.7%` | `6.5%` | `12.1%` | `33 / 163` | `4.72%` | `3.6%` | `-0.236` | `$0.018` (`33.0s`) |
+| `sft120_foundation_sec_8b` | OOD (`12`) | `66.7%` | `66.7%` | `6.6%` | `8.0%` | `4 / 0` | **`0.00%`** | `16.7%` | `-0.162` | `$0.018` |
+| **`grpo_v2_strict_foundation_sec_8b`** | ID (`28`) | **`75.0%`** | **`75.0%`** | **`11.2%`** | **`14.8%`** | **`41 / 162`** | `4.69%` | `3.6%` | **`-0.083`** | `$0.592` (`1,070.3s`) |
+| **`grpo_v2_strict_foundation_sec_8b`** | OOD (`12`) | **`75.0%`** | **`75.0%`** | `6.6%` | `8.0%` | `4 / 0` | **`0.00%`** | `16.7%` | **`-0.095`** | `$0.592` |
+
+**v2 Takeaways:**
+- **`grpo_v2_strict_foundation_sec_8b` beat `Qwen2.5-72B` on ID F1:** `11.2%` macro / `14.8%` micro (`41` TP) vs. `72B`'s `5.7%` macro / `10.8%` micro (`20` TP), and eliminated v1's OOD false positives (`54 -> 0` FPs, `3.96% -> 0.00%` FPR, `100.0%` precision).
+- **`sft120_qwen25_7b` achieved the highest OOD EVTX F1 of any model tested:** `13.9%` macro / `15.4%` micro (`8/0` TP/FP, `0.00%` FPR), beating `72B`'s `8.3%` macro / `11.8%` micro.
+- **Anti-cheat trade-off:** Stricter wildcard detection caught short-token/wildcard rules (`16.7%` flagged on OOD) even when those rules produced `0` FPs, demonstrating that syntax/hygiene heuristics are conservative by design.
+
 ## Honest Limitations & Confounders
 - **Background noise inside OTRF recordings:** Inspection of `tasks_eval.jsonl` showed non-attack events (e.g. `vssvc.exe`, `Explorer.EXE` registry writes) inside some OTRF `registry_event` archives, which lowers achievable recall for both community `SigmaHQ` rules (`3/28` ID hit) and LLMs.
 - **Small SFT baseline (`n = 3`):** Only 3 of 42 training tasks had a verified `SigmaHQ` rule scoring `>= 0.15` reward on training events, so the SFT LoRA rows are tiny-sample pilots (`5.9s` train time).

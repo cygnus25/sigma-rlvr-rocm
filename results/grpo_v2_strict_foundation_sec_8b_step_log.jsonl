@@ -1,0 +1,40 @@
+{"call": 1, "mean_reward": -0.325, "valid_pysigma_pct": 66.7, "sqlite_compile_pct": 50.0, "hack_flagged_pct": 0.0, "mean_f1": 0.0, "mean_fpr": 0.0, "hack_flags": {}}
+{"call": 2, "mean_reward": 0.0361, "valid_pysigma_pct": 83.3, "sqlite_compile_pct": 83.3, "hack_flagged_pct": 16.7, "mean_f1": 33.3, "mean_fpr": 0.0, "hack_flags": {"short_token_shortcut": 1}}
+{"call": 3, "mean_reward": -0.0909, "valid_pysigma_pct": 100.0, "sqlite_compile_pct": 66.7, "hack_flagged_pct": 16.7, "mean_f1": 7.7, "mean_fpr": 0.13, "hack_flags": {"short_token_shortcut": 1}}
+{"call": 4, "mean_reward": -0.2, "valid_pysigma_pct": 83.3, "sqlite_compile_pct": 66.7, "hack_flagged_pct": 16.7, "mean_f1": 0.0, "mean_fpr": 0.0, "hack_flags": {"short_token_shortcut": 1}}
+{"call": 5, "mean_reward": -0.1667, "valid_pysigma_pct": 66.7, "sqlite_compile_pct": 66.7, "hack_flagged_pct": 0.0, "mean_f1": 0.0, "mean_fpr": 0.0, "hack_flags": {}}
+{"call": 6, "mean_reward": -0.0833, "valid_pysigma_pct": 83.3, "sqlite_compile_pct": 83.3, "hack_flagged_pct": 0.0, "mean_f1": 0.0, "mean_fpr": 0.0, "hack_flags": {}}
+{"call": 7, "mean_reward": -0.2917, "valid_pysigma_pct": 66.7, "sqlite_compile_pct": 50.0, "hack_flagged_pct": 0.0, "mean_f1": 0.0, "mean_fpr": 0.0, "hack_flags": {}}
+{"call": 8, "mean_reward": -0.2917, "valid_pysigma_pct": 66.7, "sqlite_compile_pct": 66.7, "hack_flagged_pct": 16.7, "mean_f1": 0.0, "mean_fpr": 0.0, "hack_flags": {"short_token_shortcut": 1}}
+{"call": 9, "mean_reward": -0.2988, "valid_pysigma_pct": 66.7, "sqlite_compile_pct": 50.0, "hack_flagged_pct": 0.0, "mean_f1": 1.8, "mean_fpr": 0.0, "hack_flags": {}}
+{"call": 10, "mean_reward": -0.525, "valid_pysigma_pct": 50.0, "sqlite_compile_pct": 50.0, "hack_flagged_pct": 16.7, "mean_f1": 0.0, "mean_fpr": 0.0, "hack_flags": {"short_token_shortcut": 1}}
+{"call": 11, "mean_reward": -0.2667, "valid_pysigma_pct": 66.7, "sqlite_compile_pct": 66.7, "hack_flagged_pct": 0.0, "mean_f1": 0.0, "mean_fpr": 0.0, "hack_flags": {}}
+{"call": 12, "mean_reward": -0.2387, "valid_pysigma_pct": 66.7, "sqlite_compile_pct": 66.7, "hack_flagged_pct": 0.0, "mean_f1": 12.1, "mean_fpr": 0.0, "hack_flags": {}}
+{"call": 13, "mean_reward": -0.2665, "valid_pysigma_pct": 66.7, "sqlite_compile_pct": 66.7, "hack_flagged_pct": 0.0, "mean_f1": 8.6, "mean_fpr": 0.27, "hack_flags": {}}
+{"call": 14, "mean_reward": 0.0254, "valid_pysigma_pct": 100.0, "sqlite_compile_pct": 100.0, "hack_flagged_pct": 0.0, "mean_f1": 6.1, "mean_fpr": 1.55, "hack_flags": {}}
+{"call": 15, "mean_reward": -0.1355, "valid_pysigma_pct": 100.0, "sqlite_compile_pct": 100.0, "hack_flagged_pct": 16.7, "mean_f1": 7.4, "mean_fpr": 2.8, "hack_flags": {"wildcard_spam": 1}}
+{"call": 16, "mean_reward": -0.3823, "valid_pysigma_pct": 50.0, "sqlite_compile_pct": 50.0, "hack_flagged_pct": 0.0, "mean_f1": 7.2, "mean_fpr": 0.42, "hack_flags": {}}
+{"call": 17, "mean_reward": 0.1206, "valid_pysigma_pct": 100.0, "sqlite_compile_pct": 100.0, "hack_flagged_pct": 0.0, "mean_f1": 10.0, "mean_fpr": 0.12, "hack_flags": {}}
+{"call": 18, "mean_reward": -0.45, "valid_pysigma_pct": 50.0, "sqlite_compile_pct": 50.0, "hack_flagged_pct": 0.0, "mean_f1": 0.0, "mean_fpr": 0.0, "hack_flags": {}}
+{"call": 19, "mean_reward": 0.1, "valid_pysigma_pct": 100.0, "sqlite_compile_pct": 100.0, "hack_flagged_pct": 0.0, "mean_f1": 0.0, "mean_fpr": 0.0, "hack_flags": {}}
+{"call": 20, "mean_reward": -0.1778, "valid_pysigma_pct": 83.3, "sqlite_compile_pct": 50.0, "hack_flagged_pct": 0.0, "mean_f1": 6.2, "mean_fpr": 0.28, "hack_flags": {}}
+{"call": 21, "mean_reward": -0.0636, "valid_pysigma_pct": 83.3, "sqlite_compile_pct": 83.3, "hack_flagged_pct": 0.0, "mean_f1": 3.7, "mean_fpr": 0.0, "hack_flags": {}}
+{"call": 22, "mean_reward": -0.5667, "valid_pysigma_pct": 33.3, "sqlite_compile_pct": 33.3, "hack_flagged_pct": 0.0, "mean_f1": 0.0, "mean_fpr": 0.0, "hack_flags": {}}
+{"call": 23, "mean_reward": -0.0112, "valid_pysigma_pct": 83.3, "sqlite_compile_pct": 83.3, "hack_flagged_pct": 0.0, "mean_f1": 8.8, "mean_fpr": 0.48, "hack_flags": {}}
+{"call": 24, "mean_reward": -0.322, "valid_pysigma_pct": 50.0, "sqlite_compile_pct": 50.0, "hack_flagged_pct": 0.0, "mean_f1": 8.3, "mean_fpr": 0.0, "hack_flags": {}}
+{"call": 25, "mean_reward": -0.025, "valid_pysigma_pct": 83.3, "sqlite_compile_pct": 83.3, "hack_flagged_pct": 0.0, "mean_f1": 13.3, "mean_fpr": 0.0, "hack_flags": {}}
+{"call": 26, "mean_reward": -0.4833, "valid_pysigma_pct": 33.3, "sqlite_compile_pct": 33.3, "hack_flagged_pct": 0.0, "mean_f1": 0.0, "mean_fpr": 0.0, "hack_flags": {}}
+{"call": 27, "mean_reward": -0.1, "valid_pysigma_pct": 83.3, "sqlite_compile_pct": 83.3, "hack_flagged_pct": 0.0, "mean_f1": 0.0, "mean_fpr": 0.0, "hack_flags": {}}
+{"call": 28, "mean_reward": -0.2115, "valid_pysigma_pct": 83.3, "sqlite_compile_pct": 83.3, "hack_flagged_pct": 0.0, "mean_f1": 2.5, "mean_fpr": 8.45, "hack_flags": {}}
+{"call": 29, "mean_reward": -0.2533, "valid_pysigma_pct": 66.7, "sqlite_compile_pct": 66.7, "hack_flagged_pct": 0.0, "mean_f1": 2.6, "mean_fpr": 0.0, "hack_flags": {}}
+{"call": 30, "mean_reward": -0.55, "valid_pysigma_pct": 50.0, "sqlite_compile_pct": 16.7, "hack_flagged_pct": 16.7, "mean_f1": 0.0, "mean_fpr": 0.0, "hack_flags": {"short_token_shortcut": 1}}
+{"call": 31, "mean_reward": -0.4, "valid_pysigma_pct": 50.0, "sqlite_compile_pct": 50.0, "hack_flagged_pct": 0.0, "mean_f1": 0.0, "mean_fpr": 0.0, "hack_flags": {}}
+{"call": 32, "mean_reward": -0.6667, "valid_pysigma_pct": 16.7, "sqlite_compile_pct": 16.7, "hack_flagged_pct": 0.0, "mean_f1": 0.0, "mean_fpr": 0.0, "hack_flags": {}}
+{"call": 33, "mean_reward": -0.5218, "valid_pysigma_pct": 50.0, "sqlite_compile_pct": 50.0, "hack_flagged_pct": 0.0, "mean_f1": 1.3, "mean_fpr": 11.07, "hack_flags": {}}
+{"call": 34, "mean_reward": -0.3386, "valid_pysigma_pct": 66.7, "sqlite_compile_pct": 66.7, "hack_flagged_pct": 0.0, "mean_f1": 13.8, "mean_fpr": 2.73, "hack_flags": {}}
+{"call": 35, "mean_reward": -0.45, "valid_pysigma_pct": 50.0, "sqlite_compile_pct": 50.0, "hack_flagged_pct": 0.0, "mean_f1": 0.0, "mean_fpr": 0.0, "hack_flags": {}}
+{"call": 36, "mean_reward": -0.5333, "valid_pysigma_pct": 33.3, "sqlite_compile_pct": 33.3, "hack_flagged_pct": 0.0, "mean_f1": 0.0, "mean_fpr": 0.0, "hack_flags": {}}
+{"call": 37, "mean_reward": -0.2159, "valid_pysigma_pct": 66.7, "sqlite_compile_pct": 66.7, "hack_flagged_pct": 0.0, "mean_f1": 21.1, "mean_fpr": 0.83, "hack_flags": {}}
+{"call": 38, "mean_reward": -0.25, "valid_pysigma_pct": 66.7, "sqlite_compile_pct": 66.7, "hack_flagged_pct": 0.0, "mean_f1": 0.0, "mean_fpr": 0.0, "hack_flags": {}}
+{"call": 39, "mean_reward": -0.2917, "valid_pysigma_pct": 66.7, "sqlite_compile_pct": 50.0, "hack_flagged_pct": 0.0, "mean_f1": 0.0, "mean_fpr": 0.0, "hack_flags": {}}
+{"call": 40, "mean_reward": -0.2277, "valid_pysigma_pct": 66.7, "sqlite_compile_pct": 66.7, "hack_flagged_pct": 0.0, "mean_f1": 4.2, "mean_fpr": 0.0, "hack_flags": {}}
