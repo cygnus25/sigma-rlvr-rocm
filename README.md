@@ -82,6 +82,24 @@ Fixes v1's tiny `n=3` SFT pilot by scaling both `Qwen2.5-7B` and `Foundation-Sec
 - **`sft120_qwen25_7b` achieved the highest OOD EVTX F1 of any model tested:** `13.9%` macro / `15.4%` micro (`8/0` TP/FP, `0.00%` FPR), beating `72B`'s `8.3%` macro / `11.8%` micro.
 - **Anti-cheat trade-off:** Stricter wildcard detection caught short-token/wildcard rules (`16.7%` flagged on OOD) even when those rules produced `0` FPs, demonstrating that syntax/hygiene heuristics are conservative by design.
 
+## v3 Noise-Cleaned OTRF Eval (`scripts/run_v3_clean_eval.py`)
+
+Raw output: [results/v3_clean_eval.json](results/v3_clean_eval.json). Filters routine OS background processes (`vssvc.exe`, `Explorer.EXE`, `svchost.exe`, `SearchIndexer.exe`, `RuntimeBroker.exe`, `dllhost.exe`, etc., unless paired with suspicious command lines) out of OTRF attack slices (`28 -> 24` ID tasks; `12` OOD tasks) and re-evaluates `SigmaHQ` plus scaled `SFT-120` models (`Qwen2.5-7B`: `32.9s / $0.0182` train; `Foundation-Sec-8B`: `29.9s / $0.0165` train).
+
+| Variant | Split | `pySigma` | SQLite | Macro F1 | Micro F1 | TP / FP | FPR | Hack Flagged | Mean Reward |
+| :--- | :--- | ---: | ---: | ---: | ---: | :--- | ---: | ---: | ---: |
+| `SigmaHQ/sigma` (best match) | Clean ID (`24`) | `100.0%` | `100.0%` | `4.86%` | n/a | `2/24` hit | `0.00%` | n/a | n/a |
+| `SigmaHQ/sigma` (best match) | Clean OOD (`12`) | `100.0%` | `100.0%` | `4.76%` | n/a | `1/12` hit | `0.00%` | n/a | n/a |
+| **`v3_clean_sft120_qwen7b`** | **Clean ID (`24`)** | **`75.0%`** | **`75.0%`** | **`12.1%`** | `8.5%` | **`7 / 0`** | **`0.00%`** | `4.2%` | `-0.0938` |
+| `v3_clean_sft120_qwen7b` | Clean OOD (`12`) | **`83.3%`** | **`83.3%`** | `1.0%` | `6.7%` | `7 / 109` | `8.00%` | `0.0%` | `-0.0685` |
+| `v3_clean_sft120_fsec8b` | Clean ID (`24`) | `50.0%` | `50.0%` | `2.8%` | `8.4%` | `7 / 2` | `0.07%` | `0.0%` | `-0.2915` |
+| **`v3_clean_sft120_fsec8b`** | **Clean OOD (`12`)** | `75.0%` | `75.0%` | **`9.5%`** | **`10.1%`** | **`5 / 0`** | **`0.00%`** | `16.7%` | `-0.0789` |
+
+**v3 Audit Notes:**
+- Cleaning routine OS processes nudged `SigmaHQ` ID macro F1 only slightly (`4.6% -> 4.86%`, `2/24` hit), showing low F1 is not purely background-process noise; broad `registry_event` and cross-recording generalization remain genuinely hard.
+- `v3_clean_sft120_qwen7b` hit `12.1%` macro F1 on Clean ID with `0` false positives (`7/0`, `0.00%` FPR), while `v3_clean_sft120_fsec8b` hit `9.5%` macro / `10.1%` micro F1 on Clean OOD with `0` false positives (`5/0`, `0.00%` FPR).
+- **Local SQLite gap root cause (v1 `grpo_qwen25_7b`):** Audited generated rules locally and confirmed the `pySigma`-valid (`96.4%`) vs. SQLite-compile (`53.6%`) gap came from dotted conditions (`condition: selection.CommandLine`), which `SigmaRule.from_dict()` accepts lazily but `pysigma-backend-sqlite` rejects with `SigmaConditionError: Expected end of text, found '.'`. Tightened `anti_cheat.py` had `0` false flags on `base_foundation_sec_8b` and `ceiling_qwen25_72b`.
+
 ## Honest Limitations & Confounders
 - **Background noise inside OTRF recordings:** Inspection of `tasks_eval.jsonl` showed non-attack events (e.g. `vssvc.exe`, `Explorer.EXE` registry writes) inside some OTRF `registry_event` archives, which lowers achievable recall for both community `SigmaHQ` rules (`3/28` ID hit) and LLMs.
 - **Small SFT baseline (`n = 3`):** Only 3 of 42 training tasks had a verified `SigmaHQ` rule scoring `>= 0.15` reward on training events, so the SFT LoRA rows are tiny-sample pilots (`5.9s` train time).
