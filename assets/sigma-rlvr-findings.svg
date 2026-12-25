@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" width="1120" height="440" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<rect width="1120" height="440" rx="12" fill="#0c0e14" stroke="#1e2638" stroke-width="1.5"/>
+<text x="28" y="36" fill="#e2e8f0" font-size="18" font-weight="700">Verifiable-Reward GRPO for Sigma Rules: Schema vs. Recall &amp; Reward Hacks</text>
+<text x="28" y="56" fill="#8b98b1" font-size="11.5">AMD MI300X (ROCm 10.2) &#183; pysigma 2.5.0 + SQLite verifier &#183; OTRF vs. Win2022 AD (n=28 ID tasks)</text>
+<rect x="28" y="76" width="530" height="336" rx="10" fill="#111521" stroke="#1e2638"/>
+<text x="48" y="104" fill="#e2e8f0" font-size="13.5" font-weight="700">A. pySigma Valid (%) vs. ID Micro F1 (%)</text>
+<text x="48" y="122" fill="#8b98b1" font-size="10">Top-right = compiles cleanly AND catches real attacks</text>
+<line x1="84.0" y1="146" x2="84.0" y2="354" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="84.0" y="370" fill="#8b98b1" font-size="9.5" text-anchor="middle">0%</text>
+<line x1="194.5" y1="146" x2="194.5" y2="354" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="194.5" y="370" fill="#8b98b1" font-size="9.5" text-anchor="middle">25%</text>
+<line x1="305.0" y1="146" x2="305.0" y2="354" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="305.0" y="370" fill="#8b98b1" font-size="9.5" text-anchor="middle">50%</text>
+<line x1="415.5" y1="146" x2="415.5" y2="354" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="415.5" y="370" fill="#8b98b1" font-size="9.5" text-anchor="middle">75%</text>
+<line x1="526.0" y1="146" x2="526.0" y2="354" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="526.0" y="370" fill="#8b98b1" font-size="9.5" text-anchor="middle">100%</text>
+<line x1="84" y1="354.0" x2="526" y2="354.0" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="76" y="358.0" fill="#8b98b1" font-size="9.5" text-anchor="end">0%</text>
+<line x1="84" y1="302.0" x2="526" y2="302.0" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="76" y="306.0" fill="#8b98b1" font-size="9.5" text-anchor="end">5%</text>
+<line x1="84" y1="250.0" x2="526" y2="250.0" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="76" y="254.0" fill="#8b98b1" font-size="9.5" text-anchor="end">10%</text>
+<line x1="84" y1="198.0" x2="526" y2="198.0" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="76" y="202.0" fill="#8b98b1" font-size="9.5" text-anchor="end">15%</text>
+<line x1="84" y1="146.0" x2="526" y2="146.0" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="76" y="150.0" fill="#8b98b1" font-size="9.5" text-anchor="end">20%</text>
+<text x="305" y="394" fill="#8b98b1" font-size="10" text-anchor="middle">pySigma Valid Rate (%)</text>
+<circle cx="84.0" cy="354.0" r="6.5" fill="#8b98b1" stroke="#0c0e14" stroke-width="1.5"/>
+<text x="94.0" y="344.0" fill="#e2e8f0" font-size="9.5" font-weight="600">Base 3B</text>
+<circle cx="131.3" cy="354.0" r="6.5" fill="#8b98b1" stroke="#0c0e14" stroke-width="1.5"/>
+<text x="141.3" y="358.0" fill="#e2e8f0" font-size="9.5" font-weight="600">Base 7B</text>
+<circle cx="368.2" cy="263.5" r="6.5" fill="#22d3ee" stroke="#0c0e14" stroke-width="1.5"/>
+<text x="356.2" y="251.5" fill="#e2e8f0" font-size="9.5" font-weight="600">SFT-3 7B</text>
+<circle cx="510.1" cy="330.1" r="6.5" fill="#7aa2f7" stroke="#0c0e14" stroke-width="1.5"/>
+<text x="468.1" y="348.1" fill="#e2e8f0" font-size="9.5" font-weight="600">GRPO 7B</text>
+<circle cx="352.3" cy="314.5" r="6.5" fill="#22d3ee" stroke="#0c0e14" stroke-width="1.5"/>
+<text x="362.3" y="306.5" fill="#e2e8f0" font-size="9.5" font-weight="600">SFT-120 7B</text>
+<circle cx="273.6" cy="285.4" r="6.5" fill="#fbbf24" stroke="#0c0e14" stroke-width="1.5"/>
+<text x="283.6" y="289.4" fill="#e2e8f0" font-size="9.5" font-weight="600">WS+GRPO 3B</text>
+<circle cx="494.6" cy="354.0" r="6.5" fill="#8b98b1" stroke="#0c0e14" stroke-width="1.5"/>
+<text x="414.6" y="372.0" fill="#e2e8f0" font-size="9.5" font-weight="600">Base FSec-8B</text>
+<circle cx="510.1" cy="342.6" r="6.5" fill="#7aa2f7" stroke="#0c0e14" stroke-width="1.5"/>
+<text x="416.1" y="332.6" fill="#e2e8f0" font-size="9.5" font-weight="600">GRPO v1 FSec-8B</text>
+<circle cx="352.3" cy="228.2" r="6.5" fill="#c084fc" stroke="#0c0e14" stroke-width="1.5"/>
+<text x="246.3" y="232.2" fill="#e2e8f0" font-size="9.5" font-weight="600">SFT-120 FSec-8B</text>
+<circle cx="415.5" cy="200.1" r="6.5" fill="#4ade80" stroke="#0c0e14" stroke-width="1.5"/>
+<text x="309.5" y="188.1" fill="#e2e8f0" font-size="9.5" font-weight="600">GRPO v2 FSec-8B</text>
+<circle cx="399.6" cy="241.7" r="6.5" fill="#f87171" stroke="#0c0e14" stroke-width="1.5"/>
+<text x="323.6" y="229.7" fill="#e2e8f0" font-size="9.5" font-weight="600">Ceiling 72B</text>
+<rect x="582" y="76" width="510" height="336" rx="10" fill="#111521" stroke="#1e2638"/>
+<text x="602" y="104" fill="#e2e8f0" font-size="13.5" font-weight="700">B. GRPO v1 Mean Reward Trajectory &amp; Hacks Caught</text>
+<rect x="602" y="116" width="12" height="3" fill="#7aa2f7"/><text x="620" y="121" fill="#8b98b1" font-size="10">Foundation-Sec-8B</text>
+<rect x="745" y="116" width="12" height="3" fill="#fbbf24"/><text x="763" y="121" fill="#8b98b1" font-size="10">Qwen2.5-7B</text>
+<circle cx="852" cy="118" r="4" fill="#f87171"/><text x="862" y="121" fill="#8b98b1" font-size="10">anti_cheat hack flag</text>
+<line x1="632" y1="354.0" x2="1068" y2="354.0" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="626" y="358.0" fill="#8b98b1" font-size="9.5" text-anchor="end">-1.0</text>
+<line x1="632" y1="284.7" x2="1068" y2="284.7" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="626" y="288.7" fill="#8b98b1" font-size="9.5" text-anchor="end">-0.5</text>
+<line x1="632" y1="215.3" x2="1068" y2="215.3" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="626" y="219.3" fill="#8b98b1" font-size="9.5" text-anchor="end">+0.0</text>
+<line x1="632" y1="146.0" x2="1068" y2="146.0" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="626" y="150.0" fill="#8b98b1" font-size="9.5" text-anchor="end">+0.5</text>
+<polyline fill="none" stroke="#7aa2f7" stroke-width="2" points="632.0,220.0 640.9,220.1 649.8,201.5 658.7,252.3 667.6,201.5 676.5,220.0 685.4,197.9 694.3,223.9 703.2,220.0 712.1,201.5 721.0,246.6 729.9,201.5 738.8,226.9 747.7,201.5 756.6,200.1 765.5,270.8 774.4,201.5 783.3,201.5 792.2,239.2 801.1,220.0 810.0,201.5 818.9,220.0 827.8,238.4 836.7,220.0 845.6,213.0 854.4,184.5 863.3,201.5 872.2,201.5 881.1,220.0 890.0,238.4 898.9,201.5 907.8,234.2 916.7,208.9 925.6,201.5 934.5,213.1 943.4,201.5 952.3,187.7 961.2,201.5 970.1,245.4 979.0,200.7 987.9,199.9 996.8,245.4 1005.7,201.5 1014.6,201.5 1023.5,198.7 1032.4,201.5 1041.3,226.9 1050.2,220.0 1059.1,195.4 1068.0,245.4" opacity="0.9"/>
+<circle cx="845.6" cy="213.0" r="5.5" fill="#f87171" stroke="#e2e8f0" stroke-width="1"/>
+<text x="835.6" y="202.0" fill="#f87171" font-size="8.8" text-anchor="end">s25: trivial_predicates_only</text>
+<circle cx="907.8" cy="234.2" r="5.5" fill="#f87171" stroke="#e2e8f0" stroke-width="1"/>
+<text x="897.8" y="223.2" fill="#f87171" font-size="8.8" text-anchor="end">s32: wildcard_spam</text>
+<polyline fill="none" stroke="#fbbf24" stroke-width="2" points="632.0,295.1 640.9,318.2 649.8,288.1 658.7,306.6 667.6,307.8 676.5,280.0 685.4,275.4 694.3,307.8 703.2,267.3 712.1,273.1 721.0,311.2 729.9,280.0 738.8,261.6 747.7,289.3 756.6,277.7 765.5,310.1 774.4,291.6 783.3,272.0 792.2,276.6 801.1,267.3 810.0,238.4 818.9,302.0 827.8,248.8 836.7,261.6 845.6,268.5 854.4,287.0 863.3,253.5 872.2,230.4 881.1,247.7 890.0,259.2 898.9,310.1 907.8,269.6 916.7,230.4 925.6,230.4 934.5,238.4 943.4,201.5 952.3,212.6 961.2,258.1 970.1,254.2 979.0,252.7 987.9,263.9 996.8,307.8 1005.7,259.2 1014.6,263.7 1023.5,256.9 1032.4,268.5 1041.3,284.7 1050.2,278.8 1059.1,310.1 1068.0,295.1" opacity="0.9"/>
+<circle cx="1050.2" cy="278.8" r="5.5" fill="#f87171" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1040.2" y="267.8" fill="#f87171" font-size="8.8" text-anchor="end">s48: envelope_only_no_behavior</text>
+<text x="850" y="394" fill="#8b98b1" font-size="10" text-anchor="middle">GRPO Training Step (1 &#8594; 50)</text>
+</svg>

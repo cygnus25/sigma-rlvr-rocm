@@ -2,6 +2,8 @@
 
 Verifiable-reward **GRPO / RLVR** post-training for Sigma detection rule authoring on **real Windows telemetry** (AMD Instinct MI300X, `ROCm 10.2`, `torch 2.14.0+rocm10.2.0`, `transformers 5.19.0`, `peft 0.22.0`, `trl 1.20.0`, native `bf16`).
 
+![Verifiable-reward GRPO for Sigma rules: schema vs recall and reward hacks](assets/sigma-rlvr-findings.svg)
+
 ## What This Fixed (vs. Earlier Repos)
 1. **Real `pySigma` structured matching (`pysigma==2.5.0` + `pysigma-backend-sqlite==2.3.0`)** instead of flattened string matching, so real community `SigmaHQ/sigma` rules compile and fire (`0.0%` -> `57.1%` F1 on `proc_access_win_lsass_dump_keyword_image.yml`, `50.0%` F1 on `proc_creation_win_hktl_rubeus.yml`, `0.0%` FPR).
 2. **Zero OS-format shortcut:** Attacks (`OTRF/Security-Datasets`, deduplicated globally and split strictly by `.zip` archive; `zip_overlap = 0`) and clean negatives (`NextronSystems/evtx-baseline` `v0.8.5`, host-OS-disjoint: Win10 client for train, Win2022 AD + Server for held-out eval) share the exact same structured JSON schema. Cross-dataset OOD eval uses `sbousseaden/EVTX-ATTACK-SAMPLES`.
