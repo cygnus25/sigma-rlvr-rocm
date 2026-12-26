@@ -1,6 +1,6 @@
 # sigma-rlvr-rocm
 
-Verifiable-reward **GRPO / RLVR** post-training for Sigma detection rule authoring on **real Windows telemetry** (AMD Instinct MI300X, `ROCm 10.2`, `torch 2.14.0+rocm10.2.0`, `transformers 5.19.0`, `peft 0.22.0`, `trl 1.20.0`, native `bf16`).
+Verifiable-reward **GRPO / RLVR** post-training for Sigma detection rule authoring on **real Windows telemetry** (AMD Instinct MI300X, `ROCm 10.2`, `torch 2.14.0+rocm10.2.0`, `transformers 5.19.0`, `peft 0.22.0`, `trl 1.20.0`, native `bf16`). See [MODEL_CARD.md](MODEL_CARD.md) for base-model licenses, training provenance, and failure modes.
 
 ![Verifiable-reward GRPO for Sigma rules: schema vs recall and reward hacks](assets/sigma-rlvr-findings.jpg)
 
